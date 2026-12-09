@@ -1,6 +1,6 @@
 Ta_200:
   description: Air temperature at 2 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -11,7 +11,7 @@ Ta_200:
 
 Ta_200_min:
   description: Minimum value of Ta_200
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_200  
   post_hour_func: Ta_200
   aggregation: minimum
@@ -19,7 +19,7 @@ Ta_200_min:
   
 Ta_200_max:
   description: Maximum value of Ta_200
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_200
   post_hour_func: Ta_200
   aggregation: maximum
@@ -75,7 +75,7 @@ rH_200_max_raw:
   
 Ta_10:
   description: Air temperature 10 centimeters above surface within the ground vegetation layer
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 100.0]  
@@ -85,9 +85,30 @@ Ta_10:
   category: temperature
   diagnostic_sensors: [Ta_10_ref_diff_diagnostic, Ta_10_ref_diff, Ta_10_ref_diff_avg_28d]
   
+Ta_10_200_delta:
+  description: Temperature gradient (difference) between 10cm and 2m height (Ta_10 - Ta_200)
+  unit: °K (degree Kelvin) 
+  dependency: [Ta_10, Ta_200]
+  post_hour_func: "Ta_10 - Ta_200"  
+  aggregation: average  
+  
+Ta_10_200_delta_min:
+  description: Minimum value of Ta_10_200_delta
+  unit: °K (degree Kelvin)
+  dependency: Ta_10_200_delta
+  post_hour_func: Ta_10_200_delta
+  aggregation: minimum
+  
+Ta_10_200_delta_max:
+  description: Maximum value of Ta_10_200_delta
+  unit: °K (degree Kelvin)
+  dependency: Ta_10_200_delta
+  post_hour_func: Ta_10_200_delta
+  aggregation: maximum
+  
 Ta_10_ref:
   description: reference of Ta_10
-  unit: °C (degree Celcius, -40 to 60)  
+  unit: °C (degree Celsius, -40 to 60)  
   dependency: [ref_Ta_10]
   post_hour_func: "ref_Ta_10"
   aggregation: average
@@ -196,7 +217,7 @@ Ta_10_percentage:
 
 Ta_10_min:
   description: Minimum value of Ta_10
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_10  
   post_hour_func: Ta_10
   aggregation: minimum
@@ -204,7 +225,7 @@ Ta_10_min:
   
 Ta_10_max:
   description: Maximum value of Ta_10
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_10
   post_hour_func: Ta_10
   aggregation: maximum
@@ -212,7 +233,7 @@ Ta_10_max:
 
 Ts_02:
   description: Soil temperature at 2 centimeters below surface
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 1.85]   
@@ -222,7 +243,7 @@ Ts_02:
   
 Ts_05:
   description: Soil temperature at 5 centimeters below surface
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 1.85]   
@@ -233,7 +254,7 @@ Ts_05:
 
 Ts_05_min:
   description: Minimum value of Ts_05
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_05  
   post_hour_func: Ts_05
   aggregation: minimum
@@ -241,7 +262,7 @@ Ts_05_min:
   
 Ts_05_max:
   description: Maximum value of Ts_05
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_05
   post_hour_func: Ts_05
   aggregation: maximum
@@ -249,7 +270,7 @@ Ts_05_max:
   
 Ts_10:
   description: Soil temperature at 10 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 1.7]  
@@ -260,7 +281,7 @@ Ts_10:
   
 Ts_10_min:
   description: Minimum value of Ts_10 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_10  
   post_hour_func: Ts_10
   aggregation: minimum
@@ -268,7 +289,7 @@ Ts_10_min:
   
 Ts_10_max:
   description: Maximum value of Ts_10 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_10
   post_hour_func: Ts_10
   aggregation: maximum
@@ -276,7 +297,7 @@ Ts_10_max:
   
 Ts_10_SMT:
   description: Soil temperature at 10 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 1.7]  
@@ -287,7 +308,7 @@ Ts_10_SMT:
   
 Ts_10_SMT_min:
   description: Minimum value of Ts_10_SMT 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_10_SMT  
   post_hour_func: Ts_10_SMT
   aggregation: minimum
@@ -296,7 +317,7 @@ Ts_10_SMT_min:
   
 Ts_10_SMT_max:
   description: Maximum value of Ts_10_SMT 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_10_SMT
   post_hour_func: Ts_10_SMT
   aggregation: maximum
@@ -305,7 +326,7 @@ Ts_10_SMT_max:
   
 Ts_20: 
   description: Soil temperature at 20 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0] 
   step_range: [0.0, 0.9]
@@ -316,7 +337,7 @@ Ts_20:
 
 Ts_20_min:
   description: Minimum value of Ts_20
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20  
   post_hour_func: Ts_20
   aggregation: minimum
@@ -324,7 +345,7 @@ Ts_20_min:
   
 Ts_20_max:
   description: Maximum value of Ts_20
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20
   post_hour_func: Ts_20
   aggregation: maximum
@@ -332,7 +353,7 @@ Ts_20_max:
   
 Ts_20_SMT:
   description: Soil temperature at 20 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 1.7]  
@@ -343,7 +364,7 @@ Ts_20_SMT:
   
 Ts_20_SMT_min:
   description: Minimum value of Ts_20_SMT 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_SMT  
   post_hour_func: Ts_20_SMT
   aggregation: minimum
@@ -352,7 +373,7 @@ Ts_20_SMT_min:
   
 Ts_20_SMT_max:
   description: Maximum value of Ts_20_SMT 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_SMT
   post_hour_func: Ts_20_SMT
   aggregation: maximum
@@ -361,7 +382,7 @@ Ts_20_SMT_max:
   
 Ts_30: 
   description: Soil temperature at 30 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0] 
   step_range: [0.0, 0.9]
@@ -371,7 +392,7 @@ Ts_30:
 
 Ts_30_min:
   description: Minimum value of Ts_30
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_30  
   post_hour_func: Ts_30
   aggregation: minimum
@@ -379,7 +400,7 @@ Ts_30_min:
   
 Ts_30_max:
   description: Maximum value of Ts_30
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_30
   post_hour_func: Ts_30
   aggregation: maximum
@@ -387,7 +408,7 @@ Ts_30_max:
   
 Ts_50:
   description: Soil temperature at 50 centimeters below surface
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]  
   step_range: [0.0, 0.6]   
@@ -398,7 +419,7 @@ Ts_50:
 
 Ts_50_min:
   description: Minimum value of Ts_50
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_50  
   post_hour_func: Ts_50
   aggregation: minimum
@@ -406,7 +427,7 @@ Ts_50_min:
   
 Ts_50_max:
   description: Maximum value of Ts_50
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_50
   post_hour_func: Ts_50
   aggregation: maximum
@@ -819,7 +840,7 @@ LWUR_300:
   
 Trad:
   description: Radiation temperature
-  unit: °C (degree Celcius) 
+  unit: °C (degree Celsius) 
   aggregation: average
   physical_range: [-40.0, 60.0]   
   step_range: [0.0, 10.0]
@@ -1034,7 +1055,7 @@ PAR_1000:
   
 Ta_1000:
   description: Air temperature at 10 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -1044,7 +1065,7 @@ Ta_1000:
   
 Ta_1000_min:
   description: Minimum value of Ta_1000
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_1000  
   post_hour_func: Ta_1000
   aggregation: minimum
@@ -1052,7 +1073,7 @@ Ta_1000_min:
   
 Ta_1000_max:
   description: Maximum value of Ta_1000
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_1000
   post_hour_func: Ta_1000
   aggregation: maximum
@@ -1069,7 +1090,7 @@ rH_1000:
   
 Ta_2000:
   description: Air temperature at 20 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -1079,7 +1100,7 @@ Ta_2000:
 
 Ta_2000_min:
   description: Minimum value of Ta_2000
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_2000  
   post_hour_func: Ta_2000
   aggregation: minimum
@@ -1087,7 +1108,7 @@ Ta_2000_min:
   
 Ta_2000_max:
   description: Maximum value of Ta_2000
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_2000
   post_hour_func: Ta_2000
   aggregation: maximum
@@ -1104,7 +1125,7 @@ rH_2000:
   
 Ta_3000:
   description: Air temperature at 30 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -1114,7 +1135,7 @@ Ta_3000:
 
 Ta_3000_min:
   description: Minimum value of Ta_3000
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_3000  
   post_hour_func: Ta_3000
   aggregation: minimum
@@ -1122,7 +1143,7 @@ Ta_3000_min:
   
 Ta_3000_max:
   description: Maximum value of Ta_3000
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_3000
   post_hour_func: Ta_3000
   aggregation: maximum
@@ -1139,7 +1160,7 @@ rH_3000:
   
 Ta_3700:
   description: Air temperature at 37 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -1149,7 +1170,7 @@ Ta_3700:
 
 Ta_3700_min:
   description: Minimum value of Ta_3700
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_3700  
   post_hour_func: Ta_3700
   aggregation: minimum
@@ -1157,7 +1178,7 @@ Ta_3700_min:
   
 Ta_3700_max:
   description: Maximum value of Ta_3700
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_3700
   post_hour_func: Ta_3700
   aggregation: maximum
@@ -1224,7 +1245,7 @@ LWUR_4400:
   
 Ta_4400:
   description: Air temperature at 44 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -1234,7 +1255,7 @@ Ta_4400:
 
 Ta_4400_min:
   description: Minimum value of Ta_4400
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_4400  
   post_hour_func: Ta_4400
   aggregation: minimum
@@ -1242,7 +1263,7 @@ Ta_4400_min:
   
 Ta_4400_max:
   description: Maximum value of Ta_4400
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ta_4400
   post_hour_func: Ta_4400
   aggregation: maximum
@@ -1579,23 +1600,24 @@ rain_d_excess:
   unit: ratio 
 
 tf_d18_16:
-  description: thrufall isotope ratio d<sup>18</sup>O = <sup>18</sup>O/<sup>16</sup>O  relative to VSMOW (Vienna Standard Mean Ocean Water)
+  description: throughfall isotope ratio d<sup>18</sup>O = <sup>18</sup>O/<sup>16</sup>O  relative to VSMOW (Vienna Standard Mean Ocean Water)
   unit: ratio 
  
 tf_dD_H:
-  description: thrufall isotope ratio dD = deuterium/protium  relative to VSMOW (Vienna Standard Mean Ocean Water)
+  description: throughfall isotope ratio dD = deuterium/protium  relative to VSMOW (Vienna Standard Mean Ocean Water)
   unit: ratio 
   
 tf_d_excess:
-  description: thrufall deuterium excess d = dD - 8d<sup>18</sup>O
+  description: throughfall deuterium excess d = dD - 8d<sup>18</sup>O
   unit: ratio 
 
 #************* virtual sensors for exploratories *********
 
 SD:
-  description: sunshine duration (vague estimated) (time of SWDR >= 120 W/m^2)
+  description: sunshine duration (roughly estimated) (time of SWDR >= 120 W/m^2)
   unit: h (hour)
   dependency: SWDR
+  post_hour_func: "(SWDR >= 0.120 ? 1 : 0)"
   aggregation: sum_sunshine
 
 SD_Olivieri:
@@ -1613,7 +1635,7 @@ SDUR_SPN1:
 
 dew_point:
   description: dew point temperature
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   category: temperature
@@ -1625,7 +1647,7 @@ absH_200:
   
 wet_bulb_temp:
   description: Wet-bulb temperature  
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   category: temperature
 
@@ -1891,10 +1913,10 @@ Ta_200_growing_degree_days_10:
 
 Ta_200_heat_index:  
   description: heat index based on Ta_200 and rH_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [Ta_200, rH_200]
   # reference https://de.wikipedia.org/wiki/Hitzeindex
-  raw_func: "(26.7 <= Ta_200 && 40 <= rH_200 ? -8.784695 +1.61139411*Ta_200 +2.338549*rH_200 -0.14611605*Ta_200*rH_200 -1.2308094e-2*Ta_200^2 -1.6424828e-2*rH_200^2 +2.211732e-3*Ta_200^2*rH_200 +7.2546e-4*Ta_200*rH_200^2 -3.582e-6*Ta_200^2*rH_200^2 : Ta_200)"
+  post_hour_func: "(26.7 <= Ta_200 && 40 <= rH_200 ? -8.784695 +1.61139411*Ta_200 +2.338549*rH_200 -0.14611605*Ta_200*rH_200 -1.2308094e-2*Ta_200^2 -1.6424828e-2*rH_200^2 +2.211732e-3*Ta_200^2*rH_200 +7.2546e-4*Ta_200*rH_200^2 -3.582e-6*Ta_200^2*rH_200^2 : Ta_200)"
   # reference http://myscope.net/hitzeindex-gefuehle-temperatur/
   #post_hour_func: "(26.7 <= Ta_200 && 40 <= rH_200 ? -8.784695 + 1.61139411*Ta_200 + 2.338549*rH_200 - 0.14611605*Ta_200*rH_200 - 0.012308094*Ta_200*Ta_200 - 0.016424828*rH_200*rH_200 + 0.002211732*Ta_200*Ta_200*rH_200 + 0.00072546*Ta_200*rH_200*rH_200 - 0.000003582*Ta_200*Ta_200*rH_200*rH_200 : Ta_200)"
   aggregation: average
@@ -1902,55 +1924,71 @@ Ta_200_heat_index:
   
 Ta_200_humidex:  
   description: humidex based on Ta_200 and rH_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [Ta_200, rH_200]
   # reference http://myscope.net/hitzeindex-gefuehle-temperatur/
-  raw_func: "Ta_200 + 5/9 * (6.112 * 10 ^ (7.5 * Ta_200 / (237.7+Ta_200)) * rH_200 / 100 - 10)"
+  post_hour_func: "Ta_200 + 5/9 * (6.112 * 10 ^ (7.5 * Ta_200 / (237.7+Ta_200)) * rH_200 / 100 - 10)"
   aggregation: average 
   category: temperature
   
 Ta_200_SSI:  
   description: Summer-Simmer-Index based on Ta_200 and rH_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [Ta_200, rH_200]
   # reference http://myscope.net/hitzeindex-gefuehle-temperatur/
-  raw_func: "(1.98 * (Ta_200 * 1.8 + 32 - (0.55 - 0.0055 * rH_200) * (Ta_200 * 1.8 + 32 - 58)) - 56.83 - 32) * 5/9"
+  post_hour_func: "(1.98 * (Ta_200 * 1.8 + 32 - (0.55 - 0.0055 * rH_200) * (Ta_200 * 1.8 + 32 - 58)) - 56.83 - 32) * 5/9"
   aggregation: average 
   category: temperature
 
-Ta_200_vapour_pressure:  
-  description: vapour_pressure (Arden Buck equation)
+Ta_200_saturation_vapor_pressure:  
+  description: saturation vapor pressure (Arden Buck equation)
   unit: hPa (hectopascal)
   dependency: Ta_200
   # reference https://en.wikipedia.org/wiki/Arden_Buck_equation
-  raw_func: "(  0 < Ta_200 ? 6.1121 * exp( (18.678 - Ta_200/234.5) * (Ta_200/(257.14+Ta_200)) ) : 6.1115 * exp( (23.036 - Ta_200/333.7) * (Ta_200/(279.82+Ta_200)) )  )"
+  post_hour_func: "(  0 < Ta_200 ? 6.1121 * exp( (18.678 - Ta_200/234.5) * (Ta_200/(257.14+Ta_200)) ) : 6.1115 * exp( (23.036 - Ta_200/333.7) * (Ta_200/(279.82+Ta_200)) )  )"
   aggregation: average
+  
+Ta_200_actual_vapor_pressure:  
+  description: actual vapor pressure (partial pressure of water in air)
+  unit: hPa (hectopascal)
+  dependency: [Ta_200_saturation_vapor_pressure, rH_200]
+  # reference https://en.wikipedia.org/wiki/Vapour-pressure_deficit
+  post_hour_func: "Ta_200_saturation_vapor_pressure * (rH_200 / 100)"
+  aggregation: average  
+  
+Ta_200_VPD:  
+  description: vapour pressure deficit (VPD)
+  unit: hPa (hectopascal)
+  dependency: [Ta_200_saturation_vapor_pressure, Ta_200_actual_vapor_pressure]
+  # reference https://en.wikipedia.org/wiki/Vapour-pressure_deficit
+  post_hour_func: "Ta_200_saturation_vapor_pressure - Ta_200_actual_vapor_pressure"
+  aggregation: average  
 
 Ta_200_dew_point_approx:  
   description: Approximate dew point based on Ta_200 and rH_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [Ta_200, rH_200]
   # reference https://iridl.ldeo.columbia.edu/dochelp/QA/Basic/dewpoint.html
-  raw_func: "Ta_200 - ((100 - rH_200) / 5)"
+  post_hour_func: "Ta_200 - ((100 - rH_200) / 5)"
   aggregation: average
   category: temperature
 
 Ta_200_dew_point:  
   description: dew point based on Ta_200 and rH_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [Ta_200, rH_200]
   # reference https://de.wikipedia.org/wiki/Taupunkt
   # formula K3 * ( ((K2*t)/(K3+t) + ln(r)) / ((K2*K3)/(K3+t) - ln(r)) )
-  raw_func: "272.62 * ( ((22.46*Ta_200)/(272.62+Ta_200) + ln(rH_200/100)) / ((22.46*272.62)/(272.62+Ta_200) - ln(rH_200/100)) )"
+  post_hour_func: "272.62 * ( ((22.46*Ta_200)/(272.62+Ta_200) + ln(rH_200/100)) / ((22.46*272.62)/(272.62+Ta_200) - ln(rH_200/100)) )"
   aggregation: average
   category: temperature
 
 Ta_200_windchill:  
   description: windchill based on Ta_200 and WV
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [Ta_200, WV]
   # reference https://de.wikipedia.org/wiki/Windchill
-  raw_func: "(5/3.6 < WV ? 13.12 + 0.6215 * Ta_200 + (0.3965 * Ta_200 - 11.37) * (WV * 3.6) ^ 0.16 : Ta_200)"
+  post_hour_func: "(5/3.6 < WV ? 13.12 + 0.6215 * Ta_200 + (0.3965 * Ta_200 - 11.37) * (WV * 3.6) ^ 0.16 : Ta_200)"
   aggregation: average
   
 Ta_200_gruenlandtemperatur:  
@@ -1971,21 +2009,21 @@ Ta_200_gruenlandtemperatursumme:
 
 Ta_200_min_m:
   description: monthly minimum air temperature at 2 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: last # pass-through monthly values from raw to month aggregation
   aggregation_year: minimum # aggregation from month to year
   category: temperature
   
 Ta_200_max_m:
   description: monthly maximum air temperature at 2 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: last # pass-through monthly values from raw to month aggregation
   aggregation_year: maximum # aggregation from month to year
   category: temperature
   
 Ta_200_wet_bulb_temperature:  
   description: Wet-Bulb Temperature based on Ta_200 and rH_200
-  unit: °C (degree Celcius, -40 to 60))
+  unit: °C (degree Celsius, -40 to 60))
   dependency: [Ta_200, rH_200]
   # reference publication "Wet-Bulb Temperature from Relative Humidity and Air Temperature"  https://doi.org/10.1175/JAMC-D-11-0143.1
   raw_func: "Ta_200 * arctan(0.151977 * (rH_200 + 8.313659)^(1/2)) + arctan(Ta_200 + rH_200) - arctan(rH_200 - 1.676331) + 0.00391838 * rH_200^(3/2) * arctan(0.023101 * rH_200) - 4.686035"
@@ -2154,7 +2192,7 @@ Rn_4400:
 
 Tsky:
   description: Sky temperature
-  unit: °C (degree Celcius) 
+  unit: °C (degree Celsius) 
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]  
@@ -2166,7 +2204,7 @@ Tsky:
 
 Tgnd:
   description: Ground temperature
-  unit: °C (degree Celcius) 
+  unit: °C (degree Celsius) 
   aggregation: average
   physical_range: [-40.0, 60.0] 
   step_range: [0.0, 10.0]
@@ -2329,7 +2367,7 @@ PAR:
   
 Ta_200_ref:
   description: reference of Ta_200
-  unit: °C (degree Celcius, -40 to 60)  
+  unit: °C (degree Celsius, -40 to 60)  
   dependency: [ref_Ta_200]
   post_hour_func: "ref_Ta_200"
   aggregation: average
@@ -2509,7 +2547,7 @@ ttraw_air_temperature:
 
 tt_Ta_200:
   description: Air temperature at 2 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: ttraw_air_temperature
   raw_func: "ttraw_air_temperature * 0.1"  
   aggregation: average  
@@ -2865,14 +2903,14 @@ ttraw_Theat_1:
 tt_Tref_0c:
   visibility: internal 
   description: Reference probe transmit stem temperature, start
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: ttraw_Tref
   raw_func: "127.6 - 0.006045 * ttraw_Tref + 1.26E-07 * ttraw_Tref ^ 2 - 1.15E-12 * ttraw_Tref ^ 3"  
   aggregation: average
   
 tt_Tref_1c: 
   description: Reference probe transmit stem temperature, end
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: ttraw_Tref_1
   raw_func: "127.6 - 0.006045 * ttraw_Tref_1 + 1.26E-07 * ttraw_Tref_1 ^ 2 - 1.15E-12 * ttraw_Tref_1 ^ 3"  
   aggregation: average  
@@ -2880,14 +2918,14 @@ tt_Tref_1c:
 tt_Theat_0c:
   visibility: internal 
   description: Heating probe transmit stem temperature, start
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: ttraw_Theat
   raw_func: "127.6 - 0.006045 * ttraw_Theat + 1.26E-07 * ttraw_Theat ^ 2 - 1.15E-12 * ttraw_Theat ^ 3"  
   aggregation: average  
 
 tt_Theat_1c: 
   description: Heating probe transmit stem temperature, end
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: ttraw_Theat_1
   raw_func: "127.6 - 0.006045 * ttraw_Theat_1 + 1.26E-07 * ttraw_Theat_1 ^ 2 - 1.15E-12 * ttraw_Theat_1 ^ 3"  
   aggregation: average   
@@ -2945,7 +2983,7 @@ tt_battery_voltage:
   
 tt_Ts_20_exploratories: 
   description: Ts_20 from Tref_1 (exploratories only)
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: ttraw_Tref_1
   raw_func: "127.6 - 0.006045 * ttraw_Tref_1 + 1.26E-07 * ttraw_Tref_1 ^ 2 - 1.15E-12 * ttraw_Tref_1 ^ 3"  
   aggregation: average
@@ -2967,7 +3005,7 @@ tt_StWC_exploratories:
   
 tt_Ta_200_min:
   description: Minimum value of tt_Ta_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: tt_Ta_200
   raw_func: "tt_Ta_200" 
   aggregation: minimum  
@@ -2980,7 +3018,7 @@ tt_Ta_200_min:
 
 tt_Ta_200_max:
   description: Maximum value of tt_Ta_200
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: tt_Ta_200
   raw_func: "tt_Ta_200" 
   aggregation: maximum  
@@ -3026,7 +3064,7 @@ tt_air_relative_humidity_DMR:
 tt_Ta_200_wet_bulb_temperature:
   visibility: internal  
   description: Wet-Bulb Temperature based on tt_Ta_200 and tt_air_relative_humidity
-  unit: °C (degree Celcius, -40 to 60))
+  unit: °C (degree Celsius, -40 to 60))
   dependency: [tt_Ta_200, tt_air_relative_humidity]
   # reference publication "Wet-Bulb Temperature from Relative Humidity and Air Temperature"  https://doi.org/10.1175/JAMC-D-11-0143.1  
   raw_func: "tt_Ta_200 * arctan(0.151977 * (tt_air_relative_humidity + 8.313659)^(1/2)) + arctan(tt_Ta_200 + tt_air_relative_humidity) - arctan(tt_air_relative_humidity - 1.676331) + 0.00391838 * tt_air_relative_humidity^(3/2) * arctan(0.023101 * tt_air_relative_humidity) - 4.686035"
@@ -3167,7 +3205,7 @@ ttraw_gms_ntc_3:
 tt_gms_T_1:
   visibility: internal 
   description: "Temperature of ground moisture sensor #1"
-  unit: "°C (degree Celcius)"
+  unit: "°C (degree Celsius)"
   dependency: ttraw_gms_ntc_1
   raw_func: "127.6 - 0.006045 * ttraw_gms_ntc_1 + 1.26E-07 * ttraw_gms_ntc_1 ^ 2 - 1.15E-12 * ttraw_gms_ntc_1 ^ 3"  
   aggregation: average
@@ -3175,7 +3213,7 @@ tt_gms_T_1:
   
 tt_Ts_10:
   description: Soil temperature at 10 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: tt_gms_T_1
   post_raw_func: "tt_gms_T_1"
   aggregation: average
@@ -3188,7 +3226,7 @@ tt_Ts_10:
 
 tt_Ts_10_min:
   description: Minimum value of tt_Ts_10
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: tt_Ts_10
   post_hour_func: "tt_Ts_10"
   aggregation: minimum  
@@ -3201,7 +3239,7 @@ tt_Ts_10_min:
 
 tt_Ts_10_max:
   description: Maximum value of tt_Ts_10
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: tt_Ts_10
   post_hour_func: "tt_Ts_10"
   aggregation: maximum  
@@ -3215,7 +3253,7 @@ tt_Ts_10_max:
 tt_gms_T_2:
   visibility: internal 
   description: "Temperature of ground moisture sensor #2"
-  unit: "°C (degree Celcius)"
+  unit: "°C (degree Celsius)"
   dependency: ttraw_gms_ntc_2
   raw_func: "127.6 - 0.006045 * ttraw_gms_ntc_2 + 1.26E-07 * ttraw_gms_ntc_2 ^ 2 - 1.15E-12 * ttraw_gms_ntc_2 ^ 3"  
   aggregation: average
@@ -3223,7 +3261,7 @@ tt_gms_T_2:
 
 tt_Ts_20:
   description: Soil temperature at 20 centimeters below surface 
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: tt_gms_T_2
   post_raw_func: "tt_gms_T_2"
   aggregation: average
@@ -3236,7 +3274,7 @@ tt_Ts_20:
 
 tt_Ts_20_min:
   description: Minimum value of tt_Ts_20
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: tt_Ts_20
   post_hour_func: "tt_Ts_20"
   aggregation: minimum  
@@ -3249,7 +3287,7 @@ tt_Ts_20_min:
 
 tt_Ts_20_max:
   description: Maximum value of tt_Ts_20
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: tt_Ts_20
   post_hour_func: "tt_Ts_20"
   aggregation: maximum  
@@ -3263,7 +3301,7 @@ tt_Ts_20_max:
 tt_gms_T_3:
   visibility: internal 
   description: "Temperature of ground moisture sensor #3"
-  unit: "°C (degree Celcius)"
+  unit: "°C (degree Celsius)"
   dependency: ttraw_gms_ntc_3
   raw_func: "127.6 - 0.006045 * ttraw_gms_ntc_3 + 1.26E-07 * ttraw_gms_ntc_3 ^ 2 - 1.15E-12 * ttraw_gms_ntc_3 ^ 3"  
   aggregation: average
@@ -3631,7 +3669,7 @@ rH_200_IAK:
   
 Ta_200_ana:
   description: Air temperature at 2 meters above ground (special Ta_200_ana)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3641,7 +3679,7 @@ Ta_200_ana:
   
 Ta_200_a+i:
   description: Air temperature at 2 meters above ground (special Ta_200_a+i)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3651,7 +3689,7 @@ Ta_200_a+i:
   
 Ta_200_IAK:
   description: Air temperature at 2 meters above ground (special Ta_200_IAK)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3711,7 +3749,7 @@ precipitation_dwd_year:
 
 Ts_20_1: 
   description: Soil temperature at 20 centimeters below surface (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0] 
   step_range: [0.0, 0.9]
@@ -3722,7 +3760,7 @@ Ts_20_1:
 
 Ts_20_1_min:
   description: Minimum value of Ts_20_1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_1  
   post_hour_func: Ts_20_1
   aggregation: minimum
@@ -3731,7 +3769,7 @@ Ts_20_1_min:
   
 Ts_20_1_max:
   description: Maximum value of Ts_20_1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_1
   post_hour_func: Ts_20_1
   aggregation: maximum
@@ -3740,7 +3778,7 @@ Ts_20_1_max:
   
 Ts_20_2: 
   description: Soil temperature at 20 centimeters below surface (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0] 
   step_range: [0.0, 0.9]
@@ -3751,7 +3789,7 @@ Ts_20_2:
 
 Ts_20_2_min:
   description: Minimum value of Ts_20_2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_2  
   post_hour_func: Ts_20_2
   aggregation: minimum
@@ -3760,7 +3798,7 @@ Ts_20_2_min:
   
 Ts_20_2_max:
   description: Maximum value of Ts_20_2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_2
   post_hour_func: Ts_20_2
   aggregation: maximum
@@ -3769,7 +3807,7 @@ Ts_20_2_max:
   
 Ts_20_WET_1: 
   description: Soil temperature at 20 centimeters below surface (WET150 soil) (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60) 
+  unit: °C (degree Celsius, -40 to 60) 
   aggregation: average
   physical_range: [-40.0, 60.0] 
   step_range: [0.0, 0.9]
@@ -3780,7 +3818,7 @@ Ts_20_WET_1:
 
 Ts_20_WET_1_min:
   description: Minimum value of Ts_20_WET_1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_WET_1  
   post_hour_func: Ts_20_WET_1
   aggregation: minimum
@@ -3789,7 +3827,7 @@ Ts_20_WET_1_min:
   
 Ts_20_WET_1_max:
   description: Maximum value of Ts_20_WET_1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: Ts_20_WET_1
   post_hour_func: Ts_20_WET_1
   aggregation: maximum
@@ -3798,7 +3836,7 @@ Ts_20_WET_1_max:
 
 Tw_10_1:
   description: Wood temperature (WET150 wood) (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3818,8 +3856,8 @@ WMg_10_1:
   visibility: internal  
 
 Twb_01:
-  description: Wood burried 1 temperature (Beech)
-  unit: °C (degree Celcius, -40 to 60)
+  description: Wood buried 1 temperature (Beech)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3829,8 +3867,8 @@ Twb_01:
   visibility: internal
 
 Twb_02:
-  description: Wood burried 2 temperature (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  description: Wood buried 2 temperature (Beech/shelter)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3840,8 +3878,8 @@ Twb_02:
   visibility: internal
 
 Twb_03:
-  description: Wood burried 3 temperature (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  description: Wood buried 3 temperature (Beech/shelter)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3852,7 +3890,7 @@ Twb_03:
 
 Twg_01:
   description: Wood ground 1 temperature  (Beech)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3863,7 +3901,7 @@ Twg_01:
 
 Twg_02:
   description: Wood ground 2 temperature (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3874,7 +3912,7 @@ Twg_02:
 
 Twg_03:
   description: Wood ground 3 temperature (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3885,7 +3923,7 @@ Twg_03:
 
 Twu_01:
   description: Wood stone up 1 temperature  (Beech)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3896,7 +3934,7 @@ Twu_01:
 
 Twu_02:
   description: Wood stone up 2 temperature (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3907,7 +3945,7 @@ Twu_02:
 
 Twu_03:
   description: Wood stone up 3 temperature (Beech/shelter)
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -3988,7 +4026,7 @@ ttcraw_air_temperature:
 
 ttc_Ta_200:
   description: Air temperature at 2 meters above ground
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: ttcraw_air_temperature
   raw_func: "ttcraw_air_temperature * 0.01"  
   aggregation: average  
@@ -4043,7 +4081,7 @@ ttcraw_soil_temperature:
 
 ttc_Ts_20:
   description: Soil temperature at 20 centimeters below surface
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   dependency: ttcraw_soil_temperature
   raw_func: "ttcraw_soil_temperature * 0.01"  
   aggregation: average  
@@ -4176,7 +4214,7 @@ ttcraw_AS7341_nir:
 
 Tb_110:
   description: Temperature BEhealthy - PT100 at 110cm
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4186,7 +4224,7 @@ Tb_110:
 
 Tbg_110:
   description: Temperature BEhealthy GreyGlobe - PT100 at 110cm
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4205,7 +4243,7 @@ WV_110:
 # added 2026-09-17
 Tw_TB0:
   description: BEClimwood wood temperature TB0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4214,7 +4252,7 @@ Tw_TB0:
   
 Tw_TB1:
   description: BEClimwood wood temperature TB1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4223,7 +4261,7 @@ Tw_TB1:
     
 Tw_TB2:
   description: BEClimwood wood temperature TB2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4231,7 +4269,7 @@ Tw_TB2:
   
 Tw_TK0:
   description: BEClimwood wood temperature TK0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4239,7 +4277,7 @@ Tw_TK0:
   
 Tw_TK1:
   description: BEClimwood wood temperature TK1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4247,7 +4285,7 @@ Tw_TK1:
   
 Tw_TK2:
   description: BEClimwood wood temperature TK2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4255,7 +4293,7 @@ Tw_TK2:
   
 Tw_CB0:
   description: BEClimwood wood temperature CB0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4263,7 +4301,7 @@ Tw_CB0:
   
 Tw_CB1:
   description: BEClimwood wood temperature CB1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4271,7 +4309,7 @@ Tw_CB1:
   
 Tw_CB2:
   description: BEClimwood wood temperature CB2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4279,7 +4317,7 @@ Tw_CB2:
   
 Tw_CK0:
   description: BEClimwood wood temperature CK0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4287,7 +4325,7 @@ Tw_CK0:
   
 Tw_CK1:
   description: BEClimwood wood temperature CK1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4295,7 +4333,7 @@ Tw_CK1:
   
 Tw_CK2:
   description: BEClimwood wood temperature CK2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4307,7 +4345,7 @@ Tw_CK2:
 
 Tw_001:
   description: Temperature BEClimwood log 001
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4316,7 +4354,7 @@ Tw_001:
 
 Tw_002:
   description: Temperature BEClimwood log 002
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4325,7 +4363,7 @@ Tw_002:
 
 Tw_003:
   description: Temperature BEClimwood log 003
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4334,7 +4372,7 @@ Tw_003:
 
 Tw_004:
   description: Temperature BEClimwood log 004
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4343,7 +4381,7 @@ Tw_004:
 
 Tw_005:
   description: Temperature BEClimwood log 005
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4352,7 +4390,7 @@ Tw_005:
 
 Tw_006:
   description: Temperature BEClimwood log 006
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4361,7 +4399,7 @@ Tw_006:
 
 Tw_007:
   description: Temperature BEClimwood log 007
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4370,7 +4408,7 @@ Tw_007:
 
 Tw_008:
   description: Temperature BEClimwood log 008
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4379,7 +4417,7 @@ Tw_008:
 
 Tw_009:
   description: Temperature BEClimwood log 009
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4388,7 +4426,7 @@ Tw_009:
 
 Tw_010:
   description: Temperature BEClimwood log 010
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4397,7 +4435,7 @@ Tw_010:
 
 Tw_011:
   description: Temperature BEClimwood log 011
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4406,7 +4444,7 @@ Tw_011:
 
 Tw_012:
   description: Temperature BEClimwood log 012
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4415,7 +4453,7 @@ Tw_012:
 
 Tw_013:
   description: Temperature BEClimwood log 013
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4424,7 +4462,7 @@ Tw_013:
 
 Tw_014:
   description: Temperature BEClimwood log 014
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4433,7 +4471,7 @@ Tw_014:
 
 Tw_015:
   description: Temperature BEClimwood log 015
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4442,7 +4480,7 @@ Tw_015:
 
 Tw_016:
   description: Temperature BEClimwood log 016
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4451,7 +4489,7 @@ Tw_016:
 
 Tw_017:
   description: Temperature BEClimwood log 017
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4460,7 +4498,7 @@ Tw_017:
 
 Tw_018:
   description: Temperature BEClimwood log 018
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4469,7 +4507,7 @@ Tw_018:
 
 Tw_019:
   description: Temperature BEClimwood log 019
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4478,7 +4516,7 @@ Tw_019:
 
 Tw_020:
   description: Temperature BEClimwood log 020
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4487,7 +4525,7 @@ Tw_020:
 
 Tw_021:
   description: Temperature BEClimwood log 021
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4496,7 +4534,7 @@ Tw_021:
 
 Tw_022:
   description: Temperature BEClimwood log 022
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4505,7 +4543,7 @@ Tw_022:
 
 Tw_023:
   description: Temperature BEClimwood log 023
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4514,7 +4552,7 @@ Tw_023:
 
 Tw_024:
   description: Temperature BEClimwood log 024
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4523,7 +4561,7 @@ Tw_024:
 
 Tw_025:
   description: Temperature BEClimwood log 025
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4532,7 +4570,7 @@ Tw_025:
 
 Tw_026:
   description: Temperature BEClimwood log 026
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4541,7 +4579,7 @@ Tw_026:
 
 Tw_027:
   description: Temperature BEClimwood log 027
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4550,7 +4588,7 @@ Tw_027:
 
 Tw_028:
   description: Temperature BEClimwood log 028
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4559,7 +4597,7 @@ Tw_028:
 
 Tw_029:
   description: Temperature BEClimwood log 029
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4568,7 +4606,7 @@ Tw_029:
 
 Tw_030:
   description: Temperature BEClimwood log 030
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4577,7 +4615,7 @@ Tw_030:
 
 Tw_031:
   description: Temperature BEClimwood log 031
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4586,7 +4624,7 @@ Tw_031:
 
 Tw_032:
   description: Temperature BEClimwood log 032
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4595,7 +4633,7 @@ Tw_032:
 
 Tw_033:
   description: Temperature BEClimwood log 033
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4604,7 +4642,7 @@ Tw_033:
 
 Tw_034:
   description: Temperature BEClimwood log 034
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4613,7 +4651,7 @@ Tw_034:
 
 Tw_035:
   description: Temperature BEClimwood log 035
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4622,7 +4660,7 @@ Tw_035:
 
 Tw_036:
   description: Temperature BEClimwood log 036
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4631,7 +4669,7 @@ Tw_036:
 
 Tw_037:
   description: Temperature BEClimwood log 037
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4640,7 +4678,7 @@ Tw_037:
 
 Tw_038:
   description: Temperature BEClimwood log 038
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4649,7 +4687,7 @@ Tw_038:
 
 Tw_039:
   description: Temperature BEClimwood log 039
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4658,7 +4696,7 @@ Tw_039:
 
 Tw_040:
   description: Temperature BEClimwood log 040
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4667,7 +4705,7 @@ Tw_040:
 
 Tw_041:
   description: Temperature BEClimwood log 041
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4676,7 +4714,7 @@ Tw_041:
 
 Tw_042:
   description: Temperature BEClimwood log 042
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4685,7 +4723,7 @@ Tw_042:
 
 Tw_043:
   description: Temperature BEClimwood log 043
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4694,7 +4732,7 @@ Tw_043:
 
 Tw_044:
   description: Temperature BEClimwood log 044
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4703,7 +4741,7 @@ Tw_044:
 
 Tw_045:
   description: Temperature BEClimwood log 045
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4712,7 +4750,7 @@ Tw_045:
 
 Tw_046:
   description: Temperature BEClimwood log 046
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4721,7 +4759,7 @@ Tw_046:
 
 Tw_047:
   description: Temperature BEClimwood log 047
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4730,7 +4768,7 @@ Tw_047:
 
 Tw_048:
   description: Temperature BEClimwood log 048
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4739,7 +4777,7 @@ Tw_048:
 
 Tw_049:
   description: Temperature BEClimwood log 049
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4748,7 +4786,7 @@ Tw_049:
 
 Tw_050:
   description: Temperature BEClimwood log 050
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4757,7 +4795,7 @@ Tw_050:
 
 Tw_051:
   description: Temperature BEClimwood log 051
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4766,7 +4804,7 @@ Tw_051:
 
 Tw_052:
   description: Temperature BEClimwood log 052
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4775,7 +4813,7 @@ Tw_052:
 
 Tw_053:
   description: Temperature BEClimwood log 053
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4784,7 +4822,7 @@ Tw_053:
 
 Tw_054:
   description: Temperature BEClimwood log 054
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4793,7 +4831,7 @@ Tw_054:
 
 Tw_055:
   description: Temperature BEClimwood log 055
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4802,7 +4840,7 @@ Tw_055:
 
 Tw_056:
   description: Temperature BEClimwood log 056
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4811,7 +4849,7 @@ Tw_056:
 
 Tw_057:
   description: Temperature BEClimwood log 057
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4820,7 +4858,7 @@ Tw_057:
 
 Tw_058:
   description: Temperature BEClimwood log 058
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4829,7 +4867,7 @@ Tw_058:
 
 Tw_059:
   description: Temperature BEClimwood log 059
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4838,7 +4876,7 @@ Tw_059:
 
 Tw_060:
   description: Temperature BEClimwood log 060
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4847,7 +4885,7 @@ Tw_060:
 
 Tw_061:
   description: Temperature BEClimwood log 061
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4856,7 +4894,7 @@ Tw_061:
 
 Tw_062:
   description: Temperature BEClimwood log 062
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4865,7 +4903,7 @@ Tw_062:
 
 Tw_063:
   description: Temperature BEClimwood log 063
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4874,7 +4912,7 @@ Tw_063:
 
 Tw_064:
   description: Temperature BEClimwood log 064
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4883,7 +4921,7 @@ Tw_064:
 
 Tw_065:
   description: Temperature BEClimwood log 065
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4892,7 +4930,7 @@ Tw_065:
 
 Tw_066:
   description: Temperature BEClimwood log 066
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4901,7 +4939,7 @@ Tw_066:
 
 Tw_067:
   description: Temperature BEClimwood log 067
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4910,7 +4948,7 @@ Tw_067:
 
 Tw_068:
   description: Temperature BEClimwood log 068
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4919,7 +4957,7 @@ Tw_068:
 
 Tw_069:
   description: Temperature BEClimwood log 069
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4928,7 +4966,7 @@ Tw_069:
 
 Tw_070:
   description: Temperature BEClimwood log 070
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4937,7 +4975,7 @@ Tw_070:
 
 Tw_071:
   description: Temperature BEClimwood log 071
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4946,7 +4984,7 @@ Tw_071:
 
 Tw_072:
   description: Temperature BEClimwood log 072
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4955,7 +4993,7 @@ Tw_072:
 
 Tw_073:
   description: Temperature BEClimwood log 073
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4964,7 +5002,7 @@ Tw_073:
 
 Tw_074:
   description: Temperature BEClimwood log 074
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4973,7 +5011,7 @@ Tw_074:
 
 Tw_075:
   description: Temperature BEClimwood log 075
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4982,7 +5020,7 @@ Tw_075:
 
 Tw_076:
   description: Temperature BEClimwood log 076
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -4991,7 +5029,7 @@ Tw_076:
 
 Tw_077:
   description: Temperature BEClimwood log 077
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5000,7 +5038,7 @@ Tw_077:
 
 Tw_078:
   description: Temperature BEClimwood log 078
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5009,7 +5047,7 @@ Tw_078:
 
 Tw_079:
   description: Temperature BEClimwood log 079
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5018,7 +5056,7 @@ Tw_079:
 
 Tw_080:
   description: Temperature BEClimwood log 080
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5027,7 +5065,7 @@ Tw_080:
 
 Tw_081:
   description: Temperature BEClimwood log 081
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5036,7 +5074,7 @@ Tw_081:
 
 Tw_082:
   description: Temperature BEClimwood log 082
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5045,7 +5083,7 @@ Tw_082:
 
 Tw_083:
   description: Temperature BEClimwood log 083
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5054,7 +5092,7 @@ Tw_083:
 
 Tw_084:
   description: Temperature BEClimwood log 084
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5063,7 +5101,7 @@ Tw_084:
 
 Tw_085:
   description: Temperature BEClimwood log 085
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5072,7 +5110,7 @@ Tw_085:
 
 Tw_086:
   description: Temperature BEClimwood log 086
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5081,7 +5119,7 @@ Tw_086:
 
 Tw_087:
   description: Temperature BEClimwood log 087
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5090,7 +5128,7 @@ Tw_087:
 
 Tw_088:
   description: Temperature BEClimwood log 088
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5099,7 +5137,7 @@ Tw_088:
 
 Tw_089:
   description: Temperature BEClimwood log 089
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5108,7 +5146,7 @@ Tw_089:
 
 Tw_090:
   description: Temperature BEClimwood log 090
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5117,7 +5155,7 @@ Tw_090:
 
 Tw_091:
   description: Temperature BEClimwood log 091
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5126,7 +5164,7 @@ Tw_091:
 
 Tw_092:
   description: Temperature BEClimwood log 092
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5135,7 +5173,7 @@ Tw_092:
 
 Tw_093:
   description: Temperature BEClimwood log 093
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5144,7 +5182,7 @@ Tw_093:
 
 Tw_094:
   description: Temperature BEClimwood log 094
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5153,7 +5191,7 @@ Tw_094:
 
 Tw_095:
   description: Temperature BEClimwood log 095
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5162,7 +5200,7 @@ Tw_095:
 
 Tw_096:
   description: Temperature BEClimwood log 096
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5171,7 +5209,7 @@ Tw_096:
 
 Tw_097:
   description: Temperature BEClimwood log 097
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5180,7 +5218,7 @@ Tw_097:
 
 Tw_098:
   description: Temperature BEClimwood log 098
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5189,7 +5227,7 @@ Tw_098:
 
 Tw_099:
   description: Temperature BEClimwood log 099
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5198,7 +5236,7 @@ Tw_099:
 
 Tw_100:
   description: Temperature BEClimwood log 100
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5207,7 +5245,7 @@ Tw_100:
 
 Tw_101:
   description: Temperature BEClimwood log 101
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5216,7 +5254,7 @@ Tw_101:
 
 Tw_102:
   description: Temperature BEClimwood log 102
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5225,7 +5263,7 @@ Tw_102:
 
 Tw_103:
   description: Temperature BEClimwood log 103
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5234,7 +5272,7 @@ Tw_103:
 
 Tw_104:
   description: Temperature BEClimwood log 104
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5243,7 +5281,7 @@ Tw_104:
 
 Tw_105:
   description: Temperature BEClimwood log 105
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5252,7 +5290,7 @@ Tw_105:
 
 Tw_106:
   description: Temperature BEClimwood log 106
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5261,7 +5299,7 @@ Tw_106:
 
 Tw_107:
   description: Temperature BEClimwood log 107
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5270,7 +5308,7 @@ Tw_107:
 
 Tw_108:
   description: Temperature BEClimwood log 108
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5279,7 +5317,7 @@ Tw_108:
 
 Tw_109:
   description: Temperature BEClimwood log 109
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5288,7 +5326,7 @@ Tw_109:
 
 Tw_110:
   description: Temperature BEClimwood log 110
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5297,7 +5335,7 @@ Tw_110:
 
 Tw_111:
   description: Temperature BEClimwood log 111
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5306,7 +5344,7 @@ Tw_111:
 
 Tw_112:
   description: Temperature BEClimwood log 112
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5315,7 +5353,7 @@ Tw_112:
 
 Tw_113:
   description: Temperature BEClimwood log 113
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5324,7 +5362,7 @@ Tw_113:
 
 Tw_114:
   description: Temperature BEClimwood log 114
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5333,7 +5371,7 @@ Tw_114:
 
 Tw_115:
   description: Temperature BEClimwood log 115
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5342,7 +5380,7 @@ Tw_115:
 
 Tw_116:
   description: Temperature BEClimwood log 116
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5351,7 +5389,7 @@ Tw_116:
 
 Tw_117:
   description: Temperature BEClimwood log 117
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5360,7 +5398,7 @@ Tw_117:
 
 Tw_118:
   description: Temperature BEClimwood log 118
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5369,7 +5407,7 @@ Tw_118:
 
 Tw_119:
   description: Temperature BEClimwood log 119
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5378,7 +5416,7 @@ Tw_119:
 
 Tw_120:
   description: Temperature BEClimwood log 120
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5387,7 +5425,7 @@ Tw_120:
 
 Tw_121:
   description: Temperature BEClimwood log 121
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5396,7 +5434,7 @@ Tw_121:
 
 Tw_122:
   description: Temperature BEClimwood log 122
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5405,7 +5443,7 @@ Tw_122:
 
 Tw_123:
   description: Temperature BEClimwood log 123
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5414,7 +5452,7 @@ Tw_123:
 
 Tw_124:
   description: Temperature BEClimwood log 124
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5423,7 +5461,7 @@ Tw_124:
 
 Tw_125:
   description: Temperature BEClimwood log 125
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5432,7 +5470,7 @@ Tw_125:
 
 Tw_126:
   description: Temperature BEClimwood log 126
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5441,7 +5479,7 @@ Tw_126:
 
 Tw_127:
   description: Temperature BEClimwood log 127
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5450,7 +5488,7 @@ Tw_127:
 
 Tw_128:
   description: Temperature BEClimwood log 128
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5459,7 +5497,7 @@ Tw_128:
 
 Tw_129:
   description: Temperature BEClimwood log 129
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5468,7 +5506,7 @@ Tw_129:
 
 Tw_130:
   description: Temperature BEClimwood log 130
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5477,7 +5515,7 @@ Tw_130:
 
 Tw_131:
   description: Temperature BEClimwood log 131
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5486,7 +5524,7 @@ Tw_131:
 
 Tw_132:
   description: Temperature BEClimwood log 132
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5495,7 +5533,7 @@ Tw_132:
 
 Tw_133:
   description: Temperature BEClimwood log 133
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5504,7 +5542,7 @@ Tw_133:
 
 Tw_134:
   description: Temperature BEClimwood log 134
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5513,7 +5551,7 @@ Tw_134:
 
 Tw_135:
   description: Temperature BEClimwood log 135
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5522,7 +5560,7 @@ Tw_135:
 
 Tw_136:
   description: Temperature BEClimwood log 136
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5531,7 +5569,7 @@ Tw_136:
 
 Tw_137:
   description: Temperature BEClimwood log 137
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5540,7 +5578,7 @@ Tw_137:
 
 Tw_138:
   description: Temperature BEClimwood log 138
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5549,7 +5587,7 @@ Tw_138:
 
 Tw_139:
   description: Temperature BEClimwood log 139
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5558,7 +5596,7 @@ Tw_139:
 
 Tw_140:
   description: Temperature BEClimwood log 140
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5567,7 +5605,7 @@ Tw_140:
 
 Tw_141:
   description: Temperature BEClimwood log 141
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5576,7 +5614,7 @@ Tw_141:
 
 Tw_142:
   description: Temperature BEClimwood log 142
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5585,7 +5623,7 @@ Tw_142:
 
 Tw_143:
   description: Temperature BEClimwood log 143
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5594,7 +5632,7 @@ Tw_143:
 
 Tw_144:
   description: Temperature BEClimwood log 144
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5603,7 +5641,7 @@ Tw_144:
 
 Tw_145:
   description: Temperature BEClimwood log 145
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5612,7 +5650,7 @@ Tw_145:
 
 Tw_146:
   description: Temperature BEClimwood log 146
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5621,7 +5659,7 @@ Tw_146:
 
 Tw_147:
   description: Temperature BEClimwood log 147
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5630,7 +5668,7 @@ Tw_147:
 
 Tw_148:
   description: Temperature BEClimwood log 148
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5639,7 +5677,7 @@ Tw_148:
 
 Tw_149:
   description: Temperature BEClimwood log 149
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5648,7 +5686,7 @@ Tw_149:
 
 Tw_150:
   description: Temperature BEClimwood log 150
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5657,7 +5695,7 @@ Tw_150:
 
 Tw_151:
   description: Temperature BEClimwood log 151
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5666,7 +5704,7 @@ Tw_151:
 
 Tw_152:
   description: Temperature BEClimwood log 152
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5675,7 +5713,7 @@ Tw_152:
 
 Tw_153:
   description: Temperature BEClimwood log 153
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5684,7 +5722,7 @@ Tw_153:
 
 Tw_154:
   description: Temperature BEClimwood log 154
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5693,7 +5731,7 @@ Tw_154:
 
 Tw_155:
   description: Temperature BEClimwood log 155
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5702,7 +5740,7 @@ Tw_155:
 
 Tw_156:
   description: Temperature BEClimwood log 156
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5711,7 +5749,7 @@ Tw_156:
 
 Tw_157:
   description: Temperature BEClimwood log 157
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5720,7 +5758,7 @@ Tw_157:
 
 Tw_158:
   description: Temperature BEClimwood log 158
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5729,7 +5767,7 @@ Tw_158:
 
 Tw_159:
   description: Temperature BEClimwood log 159
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5738,7 +5776,7 @@ Tw_159:
 
 Tw_160:
   description: Temperature BEClimwood log 160
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5747,7 +5785,7 @@ Tw_160:
 
 Tw_161:
   description: Temperature BEClimwood log 161
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5756,7 +5794,7 @@ Tw_161:
 
 Tw_162:
   description: Temperature BEClimwood log 162
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5765,7 +5803,7 @@ Tw_162:
 
 Tw_163:
   description: Temperature BEClimwood log 163
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5774,7 +5812,7 @@ Tw_163:
 
 Tw_164:
   description: Temperature BEClimwood log 164
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5783,7 +5821,7 @@ Tw_164:
 
 Tw_165:
   description: Temperature BEClimwood log 165
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5792,7 +5830,7 @@ Tw_165:
 
 Tw_166:
   description: Temperature BEClimwood log 166
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5801,7 +5839,7 @@ Tw_166:
 
 Tw_167:
   description: Temperature BEClimwood log 167
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5810,7 +5848,7 @@ Tw_167:
 
 Tw_168:
   description: Temperature BEClimwood log 168
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5819,7 +5857,7 @@ Tw_168:
 
 Tw_169:
   description: Temperature BEClimwood log 169
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5828,7 +5866,7 @@ Tw_169:
 
 Tw_170:
   description: Temperature BEClimwood log 170
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5837,7 +5875,7 @@ Tw_170:
 
 Tw_171:
   description: Temperature BEClimwood log 171
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5846,7 +5884,7 @@ Tw_171:
 
 Tw_172:
   description: Temperature BEClimwood log 172
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5855,7 +5893,7 @@ Tw_172:
 
 Tw_173:
   description: Temperature BEClimwood log 173
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5864,7 +5902,7 @@ Tw_173:
 
 Tw_174:
   description: Temperature BEClimwood log 174
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5873,7 +5911,7 @@ Tw_174:
 
 Tw_175:
   description: Temperature BEClimwood log 175
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5882,7 +5920,7 @@ Tw_175:
 
 Tw_176:
   description: Temperature BEClimwood log 176
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5891,7 +5929,7 @@ Tw_176:
 
 Tw_177:
   description: Temperature BEClimwood log 177
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5900,7 +5938,7 @@ Tw_177:
 
 Tw_178:
   description: Temperature BEClimwood log 178
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5909,7 +5947,7 @@ Tw_178:
 
 Tw_179:
   description: Temperature BEClimwood log 179
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5918,7 +5956,7 @@ Tw_179:
 
 Tw_180:
   description: Temperature BEClimwood log 180
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5927,7 +5965,7 @@ Tw_180:
 
 Tw_181:
   description: Temperature BEClimwood log 181
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5936,7 +5974,7 @@ Tw_181:
 
 Tw_182:
   description: Temperature BEClimwood log 182
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5945,7 +5983,7 @@ Tw_182:
 
 Tw_183:
   description: Temperature BEClimwood log 183
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5954,7 +5992,7 @@ Tw_183:
 
 Tw_184:
   description: Temperature BEClimwood log 184
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5963,7 +6001,7 @@ Tw_184:
 
 Tw_185:
   description: Temperature BEClimwood log 185
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5972,7 +6010,7 @@ Tw_185:
 
 Tw_186:
   description: Temperature BEClimwood log 186
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5981,7 +6019,7 @@ Tw_186:
 
 Tw_187:
   description: Temperature BEClimwood log 187
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5990,7 +6028,7 @@ Tw_187:
 
 Tw_188:
   description: Temperature BEClimwood log 188
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -5999,7 +6037,7 @@ Tw_188:
 
 Tw_189:
   description: Temperature BEClimwood log 189
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6008,7 +6046,7 @@ Tw_189:
 
 Tw_190:
   description: Temperature BEClimwood log 190
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6017,7 +6055,7 @@ Tw_190:
 
 Tw_191:
   description: Temperature BEClimwood log 191
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6026,7 +6064,7 @@ Tw_191:
 
 Tw_192:
   description: Temperature BEClimwood log 192
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6035,7 +6073,7 @@ Tw_192:
 
 Tw_193:
   description: Temperature BEClimwood log 193
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6044,7 +6082,7 @@ Tw_193:
 
 Tw_194:
   description: Temperature BEClimwood log 194
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6053,7 +6091,7 @@ Tw_194:
 
 Tw_195:
   description: Temperature BEClimwood log 195
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6062,7 +6100,7 @@ Tw_195:
 
 Tw_196:
   description: Temperature BEClimwood log 196
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6071,7 +6109,7 @@ Tw_196:
 
 Tw_197:
   description: Temperature BEClimwood log 197
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6080,7 +6118,7 @@ Tw_197:
 
 Tw_198:
   description: Temperature BEClimwood log 198
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6089,7 +6127,7 @@ Tw_198:
 
 Tw_199:
   description: Temperature BEClimwood log 199
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6098,7 +6136,7 @@ Tw_199:
 
 Tw_200:
   description: Temperature BEClimwood log 200
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6107,7 +6145,7 @@ Tw_200:
 
 Tw_201:
   description: Temperature BEClimwood log 201
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6116,7 +6154,7 @@ Tw_201:
 
 Tw_202:
   description: Temperature BEClimwood log 202
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6125,7 +6163,7 @@ Tw_202:
 
 Tw_203:
   description: Temperature BEClimwood log 203
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6134,7 +6172,7 @@ Tw_203:
 
 Tw_204:
   description: Temperature BEClimwood log 204
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6143,7 +6181,7 @@ Tw_204:
 
 Tw_205:
   description: Temperature BEClimwood log 205
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6152,7 +6190,7 @@ Tw_205:
 
 Tw_206:
   description: Temperature BEClimwood log 206
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6161,7 +6199,7 @@ Tw_206:
 
 Tw_207:
   description: Temperature BEClimwood log 207
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6170,7 +6208,7 @@ Tw_207:
 
 Tw_208:
   description: Temperature BEClimwood log 208
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6179,7 +6217,7 @@ Tw_208:
 
 Tw_209:
   description: Temperature BEClimwood log 209
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6188,7 +6226,7 @@ Tw_209:
 
 Tw_210:
   description: Temperature BEClimwood log 210
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6197,7 +6235,7 @@ Tw_210:
 
 Tw_211:
   description: Temperature BEClimwood log 211
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6206,7 +6244,7 @@ Tw_211:
 
 Tw_212:
   description: Temperature BEClimwood log 212
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6215,7 +6253,7 @@ Tw_212:
 
 Tw_213:
   description: Temperature BEClimwood log 213
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6224,7 +6262,7 @@ Tw_213:
 
 Tw_214:
   description: Temperature BEClimwood log 214
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6233,7 +6271,7 @@ Tw_214:
 
 Tw_215:
   description: Temperature BEClimwood log 215
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6242,7 +6280,7 @@ Tw_215:
 
 Tw_216:
   description: Temperature BEClimwood log 216
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6251,7 +6289,7 @@ Tw_216:
 
 Tw_217:
   description: Temperature BEClimwood log 217
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6260,7 +6298,7 @@ Tw_217:
 
 Tw_218:
   description: Temperature BEClimwood log 218
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6269,7 +6307,7 @@ Tw_218:
 
 Tw_219:
   description: Temperature BEClimwood log 219
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6278,7 +6316,7 @@ Tw_219:
 
 Tw_220:
   description: Temperature BEClimwood log 220
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6287,7 +6325,7 @@ Tw_220:
 
 Tw_221:
   description: Temperature BEClimwood log 221
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6296,7 +6334,7 @@ Tw_221:
 
 Tw_222:
   description: Temperature BEClimwood log 222
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6305,7 +6343,7 @@ Tw_222:
 
 Tw_223:
   description: Temperature BEClimwood log 223
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6314,7 +6352,7 @@ Tw_223:
 
 Tw_224:
   description: Temperature BEClimwood log 224
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6323,7 +6361,7 @@ Tw_224:
 
 Tw_225:
   description: Temperature BEClimwood log 225
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6332,7 +6370,7 @@ Tw_225:
 
 Tw_226:
   description: Temperature BEClimwood log 226
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6341,7 +6379,7 @@ Tw_226:
 
 Tw_227:
   description: Temperature BEClimwood log 227
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6350,7 +6388,7 @@ Tw_227:
 
 Tw_228:
   description: Temperature BEClimwood log 228
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6359,7 +6397,7 @@ Tw_228:
 
 Tw_229:
   description: Temperature BEClimwood log 229
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6368,7 +6406,7 @@ Tw_229:
 
 Tw_230:
   description: Temperature BEClimwood log 230
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6377,7 +6415,7 @@ Tw_230:
 
 Tw_231:
   description: Temperature BEClimwood log 231
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6386,7 +6424,7 @@ Tw_231:
 
 Tw_232:
   description: Temperature BEClimwood log 232
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6395,7 +6433,7 @@ Tw_232:
 
 Tw_233:
   description: Temperature BEClimwood log 233
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6404,7 +6442,7 @@ Tw_233:
 
 Tw_234:
   description: Temperature BEClimwood log 234
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6413,7 +6451,7 @@ Tw_234:
 
 Tw_235:
   description: Temperature BEClimwood log 235
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6422,7 +6460,7 @@ Tw_235:
 
 Tw_236:
   description: Temperature BEClimwood log 236
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6431,7 +6469,7 @@ Tw_236:
 
 Tw_237:
   description: Temperature BEClimwood log 237
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6440,7 +6478,7 @@ Tw_237:
 
 Tw_238:
   description: Temperature BEClimwood log 238
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6449,7 +6487,7 @@ Tw_238:
 
 Tw_239:
   description: Temperature BEClimwood log 239
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6458,7 +6496,7 @@ Tw_239:
 
 Tw_240:
   description: Temperature BEClimwood log 240
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6467,7 +6505,7 @@ Tw_240:
 
 Tw_241:
   description: Temperature BEClimwood log 241
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6476,7 +6514,7 @@ Tw_241:
 
 Tw_242:
   description: Temperature BEClimwood log 242
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6485,7 +6523,7 @@ Tw_242:
 
 Tw_243:
   description: Temperature BEClimwood log 243
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6494,7 +6532,7 @@ Tw_243:
 
 Tw_244:
   description: Temperature BEClimwood log 244
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6503,7 +6541,7 @@ Tw_244:
 
 Tw_245:
   description: Temperature BEClimwood log 245
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6512,7 +6550,7 @@ Tw_245:
 
 Tw_246:
   description: Temperature BEClimwood log 246
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6521,7 +6559,7 @@ Tw_246:
 
 Tw_247:
   description: Temperature BEClimwood log 247
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6530,7 +6568,7 @@ Tw_247:
 
 Tw_248:
   description: Temperature BEClimwood log 248
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6539,7 +6577,7 @@ Tw_248:
 
 Tw_249:
   description: Temperature BEClimwood log 249
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6548,7 +6586,7 @@ Tw_249:
 
 Tw_250:
   description: Temperature BEClimwood log 250
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6557,7 +6595,7 @@ Tw_250:
 
 Tw_251:
   description: Temperature BEClimwood log 251
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6566,7 +6604,7 @@ Tw_251:
 
 Tw_252:
   description: Temperature BEClimwood log 252
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6575,7 +6613,7 @@ Tw_252:
 
 Tw_253:
   description: Temperature BEClimwood log 253
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6584,7 +6622,7 @@ Tw_253:
 
 Tw_254:
   description: Temperature BEClimwood log 254
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6593,7 +6631,7 @@ Tw_254:
 
 Tw_255:
   description: Temperature BEClimwood log 255
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6602,7 +6640,7 @@ Tw_255:
 
 Tw_256:
   description: Temperature BEClimwood log 256
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6611,7 +6649,7 @@ Tw_256:
 
 Tw_257:
   description: Temperature BEClimwood log 257
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6620,7 +6658,7 @@ Tw_257:
 
 Tw_258:
   description: Temperature BEClimwood log 258
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6629,7 +6667,7 @@ Tw_258:
 
 Tw_259:
   description: Temperature BEClimwood log 259
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6638,7 +6676,7 @@ Tw_259:
 
 Tw_260:
   description: Temperature BEClimwood log 260
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6647,7 +6685,7 @@ Tw_260:
 
 Tw_261:
   description: Temperature BEClimwood log 261
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6656,7 +6694,7 @@ Tw_261:
 
 Tw_262:
   description: Temperature BEClimwood log 262
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6665,7 +6703,7 @@ Tw_262:
 
 Tw_263:
   description: Temperature BEClimwood log 263
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6674,7 +6712,7 @@ Tw_263:
 
 Tw_264:
   description: Temperature BEClimwood log 264
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6683,7 +6721,7 @@ Tw_264:
 
 Tw_265:
   description: Temperature BEClimwood log 265
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6692,7 +6730,7 @@ Tw_265:
 
 Tw_266:
   description: Temperature BEClimwood log 266
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6701,7 +6739,7 @@ Tw_266:
 
 Tw_267:
   description: Temperature BEClimwood log 267
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6710,7 +6748,7 @@ Tw_267:
 
 Tw_268:
   description: Temperature BEClimwood log 268
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6719,7 +6757,7 @@ Tw_268:
 
 Tw_269:
   description: Temperature BEClimwood log 269
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6728,7 +6766,7 @@ Tw_269:
 
 Tw_270:
   description: Temperature BEClimwood log 270
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6737,7 +6775,7 @@ Tw_270:
 
 Tw_271:
   description: Temperature BEClimwood log 271
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6746,7 +6784,7 @@ Tw_271:
 
 Tw_272:
   description: Temperature BEClimwood log 272
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6755,7 +6793,7 @@ Tw_272:
 
 Tw_273:
   description: Temperature BEClimwood log 273
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6764,7 +6802,7 @@ Tw_273:
 
 Tw_274:
   description: Temperature BEClimwood log 274
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6773,7 +6811,7 @@ Tw_274:
 
 Tw_275:
   description: Temperature BEClimwood log 275
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6782,7 +6820,7 @@ Tw_275:
 
 Tw_276:
   description: Temperature BEClimwood log 276
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6791,7 +6829,7 @@ Tw_276:
 
 Tw_277:
   description: Temperature BEClimwood log 277
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6800,7 +6838,7 @@ Tw_277:
 
 Tw_278:
   description: Temperature BEClimwood log 278
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6809,7 +6847,7 @@ Tw_278:
 
 Tw_279:
   description: Temperature BEClimwood log 279
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6818,7 +6856,7 @@ Tw_279:
 
 Tw_280:
   description: Temperature BEClimwood log 280
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6827,7 +6865,7 @@ Tw_280:
 
 Tw_281:
   description: Temperature BEClimwood log 281
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6836,7 +6874,7 @@ Tw_281:
 
 Tw_282:
   description: Temperature BEClimwood log 282
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6845,7 +6883,7 @@ Tw_282:
 
 Tw_283:
   description: Temperature BEClimwood log 283
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6854,7 +6892,7 @@ Tw_283:
 
 Tw_284:
   description: Temperature BEClimwood log 284
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6863,7 +6901,7 @@ Tw_284:
 
 Tw_285:
   description: Temperature BEClimwood log 285
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6872,7 +6910,7 @@ Tw_285:
 
 Tw_286:
   description: Temperature BEClimwood log 286
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6881,7 +6919,7 @@ Tw_286:
 
 Tw_287:
   description: Temperature BEClimwood log 287
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6890,7 +6928,7 @@ Tw_287:
 
 Tw_288:
   description: Temperature BEClimwood log 288
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6899,7 +6937,7 @@ Tw_288:
 
 Tw_289:
   description: Temperature BEClimwood log 289
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6908,7 +6946,7 @@ Tw_289:
 
 Tw_290:
   description: Temperature BEClimwood log 290
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6917,7 +6955,7 @@ Tw_290:
 
 Tw_291:
   description: Temperature BEClimwood log 291
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6926,7 +6964,7 @@ Tw_291:
 
 Tw_292:
   description: Temperature BEClimwood log 292
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6935,7 +6973,7 @@ Tw_292:
 
 Tw_293:
   description: Temperature BEClimwood log 293
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6944,7 +6982,7 @@ Tw_293:
 
 Tw_294:
   description: Temperature BEClimwood log 294
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6953,7 +6991,7 @@ Tw_294:
 
 Tw_295:
   description: Temperature BEClimwood log 295
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6962,7 +7000,7 @@ Tw_295:
 
 Tw_296:
   description: Temperature BEClimwood log 296
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6971,7 +7009,7 @@ Tw_296:
 
 Tw_297:
   description: Temperature BEClimwood log 297
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6980,7 +7018,7 @@ Tw_297:
 
 Tw_298:
   description: Temperature BEClimwood log 298
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6989,7 +7027,7 @@ Tw_298:
 
 Tw_299:
   description: Temperature BEClimwood log 299
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -6998,7 +7036,7 @@ Tw_299:
 
 Tw_300:
   description: Temperature BEClimwood log 300
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7007,7 +7045,7 @@ Tw_300:
 
 Tw_301:
   description: Temperature BEClimwood log 301
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7016,7 +7054,7 @@ Tw_301:
 
 Tw_302:
   description: Temperature BEClimwood log 302
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7025,7 +7063,7 @@ Tw_302:
 
 Tw_303:
   description: Temperature BEClimwood log 303
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7034,7 +7072,7 @@ Tw_303:
 
 Tw_304:
   description: Temperature BEClimwood log 304
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7043,7 +7081,7 @@ Tw_304:
 
 Tw_305:
   description: Temperature BEClimwood log 305
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7052,7 +7090,7 @@ Tw_305:
 
 Tw_306:
   description: Temperature BEClimwood log 306
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7061,7 +7099,7 @@ Tw_306:
 
 Tw_307:
   description: Temperature BEClimwood log 307
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7070,7 +7108,7 @@ Tw_307:
 
 Tw_308:
   description: Temperature BEClimwood log 308
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7079,7 +7117,7 @@ Tw_308:
 
 Tw_309:
   description: Temperature BEClimwood log 309
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7088,7 +7126,7 @@ Tw_309:
 
 Tw_310:
   description: Temperature BEClimwood log 310
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7097,7 +7135,7 @@ Tw_310:
 
 Tw_311:
   description: Temperature BEClimwood log 311
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7106,7 +7144,7 @@ Tw_311:
 
 Tw_312:
   description: Temperature BEClimwood log 312
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7115,7 +7153,7 @@ Tw_312:
 
 Tw_313:
   description: Temperature BEClimwood log 313
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7124,7 +7162,7 @@ Tw_313:
 
 Tw_314:
   description: Temperature BEClimwood log 314
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7133,7 +7171,7 @@ Tw_314:
 
 Tw_315:
   description: Temperature BEClimwood log 315
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7142,7 +7180,7 @@ Tw_315:
 
 Tw_316:
   description: Temperature BEClimwood log 316
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7151,7 +7189,7 @@ Tw_316:
 
 Tw_317:
   description: Temperature BEClimwood log 317
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7160,7 +7198,7 @@ Tw_317:
 
 Tw_318:
   description: Temperature BEClimwood log 318
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7169,7 +7207,7 @@ Tw_318:
 
 Tw_319:
   description: Temperature BEClimwood log 319
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7178,7 +7216,7 @@ Tw_319:
 
 Tw_320:
   description: Temperature BEClimwood log 320
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7187,7 +7225,7 @@ Tw_320:
 
 Tw_321:
   description: Temperature BEClimwood log 321
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7196,7 +7234,7 @@ Tw_321:
 
 Tw_322:
   description: Temperature BEClimwood log 322
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7205,7 +7243,7 @@ Tw_322:
 
 Tw_323:
   description: Temperature BEClimwood log 323
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7214,7 +7252,7 @@ Tw_323:
 
 Tw_324:
   description: Temperature BEClimwood log 324
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7228,7 +7266,7 @@ Tw_324:
 
 Tw_TB0_SMT:
   description: BEClimwood wood temperature SMT TB0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7251,7 +7289,7 @@ counts_TB0_SMT:
 
 Ts_TB0_SMT:
   description: BEClimwood soil temperature SMT TB0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7275,7 +7313,7 @@ counts_TB0_SMT_02:
 
 Tw_TB1_SMT:
   description: BEClimwood wood temperature SMT TB1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7298,7 +7336,7 @@ counts_TB1_SMT:
 
 Ts_TB1_SMT:
   description: BEClimwood soil temperature SMT TB1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7322,7 +7360,7 @@ counts_TB1_SMT_02:
 
 Tw_TB2_SMT:
   description: BEClimwood wood temperature SMT TB2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7345,7 +7383,7 @@ counts_TB2_SMT:
 
 Ts_TB2_SMT:
   description: BEClimwood soil temperature SMT TB2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7369,7 +7407,7 @@ counts_TB2_SMT_02:
 
 Tw_TK0_SMT:
   description: BEClimwood wood temperature SMT TK0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7392,7 +7430,7 @@ counts_TK0_SMT:
 
 Ts_TK0_SMT:
   description: BEClimwood soil temperature SMT TK0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7416,7 +7454,7 @@ counts_TK0_SMT_02:
 
 Tw_TK1_SMT:
   description: BEClimwood wood temperature SMT TK1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7439,7 +7477,7 @@ counts_TK1_SMT:
 
 Ts_TK1_SMT:
   description: BEClimwood soil temperature SMT TK1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7463,7 +7501,7 @@ counts_TK1_SMT_02:
 
 Tw_TK2_SMT:
   description: BEClimwood wood temperature SMT TK2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7486,7 +7524,7 @@ counts_TK2_SMT:
 
 Ts_TK2_SMT:
   description: BEClimwood soil temperature SMT TK2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7510,7 +7548,7 @@ counts_TK2_SMT_02:
 
 Tw_CB0_SMT:
   description: BEClimwood wood temperature SMT CB0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7533,7 +7571,7 @@ counts_CB0_SMT:
 
 Ts_CB0_SMT:
   description: BEClimwood soil temperature SMT CB0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7557,7 +7595,7 @@ counts_CB0_SMT_02:
 
 Tw_CB1_SMT:
   description: BEClimwood wood temperature SMT CB1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7580,7 +7618,7 @@ counts_CB1_SMT:
 
 Ts_CB1_SMT:
   description: BEClimwood soil temperature SMT CB1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7604,7 +7642,7 @@ counts_CB1_SMT_02:
 
 Tw_CB2_SMT:
   description: BEClimwood wood temperature SMT CB2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7627,7 +7665,7 @@ counts_CB2_SMT:
 
 Ts_CB2_SMT:
   description: BEClimwood soil temperature SMT CB2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7651,7 +7689,7 @@ counts_CB2_SMT_02:
 
 Tw_CK0_SMT:
   description: BEClimwood wood temperature SMT CK0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7674,7 +7712,7 @@ counts_CK0_SMT:
 
 Ts_CK0_SMT:
   description: BEClimwood soil temperature SMT CK0
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7698,7 +7736,7 @@ counts_CK0_SMT_02:
 
 Tw_CK1_SMT:
   description: BEClimwood wood temperature SMT CK1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7721,7 +7759,7 @@ counts_CK1_SMT:
 
 Ts_CK1_SMT:
   description: BEClimwood soil temperature SMT CK1
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7745,7 +7783,7 @@ counts_CK1_SMT_02:
 
 Tw_CK2_SMT:
   description: BEClimwood wood temperature SMT CK2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -7768,7 +7806,7 @@ counts_CK2_SMT:
 
 Ts_CK2_SMT:
   description: BEClimwood soil temperature SMT CK2
-  unit: °C (degree Celcius, -40 to 60)
+  unit: °C (degree Celsius, -40 to 60)
   aggregation: average
   physical_range: [-40.0, 60.0]
   step_range: [0.0, 10.0]
@@ -8220,7 +8258,7 @@ SM_30_ref_diff_diagnostic:
   
 Trad_ref:
   description: reference of Trad
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [ref_Trad]
   post_hour_func: "ref_Trad"
   aggregation: average
@@ -8257,7 +8295,7 @@ Trad_ref_diff_diagnostic:
 
 Ts_05_ref:
   description: reference of Ts_05
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [ref_Ts_05]
   post_hour_func: "ref_Ts_05"
   aggregation: average
@@ -8294,7 +8332,7 @@ Ts_05_ref_diff_diagnostic:
 
 Ts_10_ref:
   description: reference of Ts_10
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [ref_Ts_10]
   post_hour_func: "ref_Ts_10"
   aggregation: average
@@ -8331,7 +8369,7 @@ Ts_10_ref_diff_diagnostic:
 
 Ts_20_ref:
   description: reference of Ts_20
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [ref_Ts_20]
   post_hour_func: "ref_Ts_20"
   aggregation: average
@@ -8368,7 +8406,7 @@ Ts_20_ref_diff_diagnostic:
 
 Ts_50_ref:
   description: reference of Ts_50
-  unit: °C (degree Celcius)
+  unit: °C (degree Celsius)
   dependency: [ref_Ts_50]
   post_hour_func: "ref_Ts_50"
   aggregation: average

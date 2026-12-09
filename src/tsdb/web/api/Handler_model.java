@@ -4,7 +4,10 @@ import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -46,17 +49,109 @@ public class Handler_model extends MethodHandler {
 		UserIdentity userIdentity = Web.getUserIdentity(baseRequest);
 		baseRequest.setHandled(true);
 		response.setContentType("application/json;charset=utf-8");
+		boolean indexedSensors = request.getParameter("indexed_sensors") != null;
 		JSONWriter json = new JSONWriter(response.getWriter());
-		writeModel(json, userIdentity);		
+		writeModel(json, userIdentity, indexedSensors);		
 	}
 
-	private void writeModel(JSONWriter json, UserIdentity userIdentity) throws RemoteException {
+	private void writeModel(JSONWriter json, UserIdentity userIdentity, boolean indexedSensors) throws RemoteException {
+
+		Region[] regions = tsdb.getRegions();
+		GeneralStationInfo[] generalStationInfos = tsdb.getGeneralStations();
+		PlotInfo[] plotInfos = tsdb.getPlots();
+		StationInfo[] stationInfos = tsdb.getStations();
+		Arrays.sort(stationInfos, (a,b)->String.CASE_INSENSITIVE_ORDER.compare(a.stationID, b.stationID));
+
+		// plots of general stations
+		LinkedHashMap<String, List<String>> plotsOfGeneralStation = new LinkedHashMap<String, List<String>>();
+		HashSet<String> allPlots = new HashSet<String>();
+		for(GeneralStationInfo generalStationInfo : generalStationInfos) {
+			if(Web.isAllowed(userIdentity, generalStationInfo.region.name)) {
+				ArrayList<String> groupPlots = new ArrayList<String>();
+				HashSet<String> assignedPlots = new HashSet<String>();
+				if(generalStationInfo.assigned_plots != null) {
+					for(String assigned_plot : generalStationInfo.assigned_plots) {
+						assignedPlots.add(assigned_plot);
+					}
+				}
+				for(PlotInfo plotInfo : plotInfos) {
+					if(assignedPlots.contains(plotInfo.name) || plotInfo.generalStationInfo.name.equals(generalStationInfo.name)) {
+						groupPlots.add(plotInfo.name);
+						allPlots.add(plotInfo.name);
+					}
+				}
+				plotsOfGeneralStation.put(generalStationInfo.name, groupPlots);
+			}
+		}
+
+		// stations and sensors of plots
+		LinkedHashMap<String, String[]> stationsOfPlot = new LinkedHashMap<String, String[]>();
+		LinkedHashMap<String, String[]> sensorsOfPlot = new LinkedHashMap<String, String[]>();
+		HashSet<String> allStations = new HashSet<String>();
+		HashSet<String> allSensors = new HashSet<String>();
+		for(PlotInfo plotInfo : plotInfos) {
+			if(allPlots.contains(plotInfo.name)) {
+				String[] stationNames = tsdb.getPlotStations(plotInfo.name);
+				if(stationNames == null) {
+					stationNames = new String[0];
+				}
+				stationsOfPlot.put(plotInfo.name, stationNames);
+				for(String stationName : stationNames) {
+					allStations.add(stationName);
+				}
+				String[] sensorNames = tsdb.getSensorNamesOfPlotWithVirtual(plotInfo.name);
+				sensorsOfPlot.put(plotInfo.name, sensorNames);
+				for(String sensorName : sensorNames) {
+					allSensors.add(sensorName);
+				}
+			}
+		}
+
+		// sensors of stations
+		LinkedHashMap<String, String[]> sensorsOfStation = new LinkedHashMap<String, String[]>();
+		for(StationInfo station : stationInfos) {
+			if(allStations.contains(station.stationID)) {
+				String[] sensorNames = tsdb.getSensorNamesOfPlotWithVirtual(station.stationID);
+				sensorsOfStation.put(station.stationID, sensorNames);
+				for(String sensorName : sensorNames) {
+					allSensors.add(sensorName);
+				}
+			}
+		}
+
+		Sensor[] sensors = tsdb.getSensors();
+		Map<String, Sensor> sensorMap = Arrays.asList(sensors).stream().collect(Collectors.toMap(Sensor::getName, Function.identity()));		
+		ArrayList<Sensor> sensorList = new ArrayList<Sensor>();
+		for(String sensorName : allSensors) {
+			Sensor sensor = sensorMap.get(sensorName);
+			if(sensor == null) {
+				if(!TsDBFactory.HIDE_INTENAL_SENSORS) {
+					sensor = new Sensor(sensorName);
+					sensor.internal = true;
+					sensorList.add(sensor);
+				}
+			} else {
+				if(!sensor.internal || !TsDBFactory.HIDE_INTENAL_SENSORS) {
+					sensorList.add(sensor);
+				}
+			}
+		}
+		sensorList.sort((a,b)->String.CASE_INSENSITIVE_ORDER.compare(a.name, b.name));
+
+		HashMap<String, Integer> sensorIndexMap = null;
+		if(indexedSensors) {
+			sensorIndexMap = new HashMap<String, Integer>();
+			for(int i = 0; i < sensorList.size(); i++) {
+				sensorIndexMap.put(sensorList.get(i).name, i);
+			}
+		}
+
 		json.object();
 		json.key("model");
 		json.object();
 		json.key("projects");
 		json.object();
-		for(Region region : tsdb.getRegions()) {
+		for(Region region : regions) {
 			if(Web.isAllowed(userIdentity, region.name)) {
 				json.key(region.name);
 				json.object();
@@ -66,8 +161,8 @@ public class Handler_model extends MethodHandler {
 				json.value(region.longName);				
 				json.key("groups");
 				json.array();
-				GeneralStationInfo[] generalStationInfos = tsdb.getGeneralStationsOfRegion(region.name);
-				for(GeneralStationInfo generalStationInfo : generalStationInfos) {
+				GeneralStationInfo[] generalStationInfosOfRegion = tsdb.getGeneralStationsOfRegion(region.name);
+				for(GeneralStationInfo generalStationInfo : generalStationInfosOfRegion) {
 					json.value(generalStationInfo.name);
 				}
 				json.endArray(); // end groups
@@ -87,8 +182,7 @@ public class Handler_model extends MethodHandler {
 		json.endObject(); // end projects
 		json.key("groups");
 		json.object();
-		HashSet<String> allPlots = new HashSet<String>();
-		for(GeneralStationInfo generalStationInfo : tsdb.getGeneralStations()) {
+		for(GeneralStationInfo generalStationInfo : generalStationInfos) {
 			if(Web.isAllowed(userIdentity, generalStationInfo.region.name)) {
 				json.key(generalStationInfo.name);
 				json.object();
@@ -98,18 +192,8 @@ public class Handler_model extends MethodHandler {
 				json.value(generalStationInfo.longName);				
 				json.key("plots");
 				json.array();
-				HashSet<String> assignedPlots = new HashSet<String>();
-				if(generalStationInfo.assigned_plots != null) {
-					for(String assigned_plot : generalStationInfo.assigned_plots) {
-						assignedPlots.add(assigned_plot);
-					}
-				}
-				PlotInfo[] plotInfos = tsdb.getPlots();
-				for(PlotInfo plotInfo : plotInfos) {
-					if(assignedPlots.contains(plotInfo.name) || plotInfo.generalStationInfo.name.equals(generalStationInfo.name)) {
-						json.value(plotInfo.name);
-						allPlots.add(plotInfo.name);
-					}
+				for(String plotName : plotsOfGeneralStation.get(generalStationInfo.name)) {
+					json.value(plotName);
 				}
 				json.endArray(); // end plots
 				if(generalStationInfo.viewTimeRange != null) {
@@ -129,9 +213,6 @@ public class Handler_model extends MethodHandler {
 		json.endObject(); // end groups
 		json.key("plots");
 		json.object();
-		HashSet<String> allStations = new HashSet<String>();
-		HashSet<String> allSensors = new HashSet<String>();
-		PlotInfo[] plotInfos = tsdb.getPlots();
 		for(PlotInfo plotInfo : plotInfos) {
 			if(allPlots.contains(plotInfo.name)) {
 				json.key(plotInfo.name);
@@ -140,31 +221,13 @@ public class Handler_model extends MethodHandler {
 				json.value(plotInfo.name);				
 				json.key("stations");
 				json.array();
-				String[] stationNames = tsdb.getPlotStations(plotInfo.name);
-				if(stationNames != null)  {
-					for(String stationName : stationNames) {
-						json.value(stationName);
-						allStations.add(stationName);
-					}
+				for(String stationName : stationsOfPlot.get(plotInfo.name)) {
+					json.value(stationName);
 				}
 				json.endArray(); // end stations
 
 				json.key("sensors");
-				json.array();
-				String[] sensorNames = tsdb.getSensorNamesOfPlotWithVirtual(plotInfo.name);
-				for(String sensorName : sensorNames) {
-					json.value(sensorName);
-					allSensors.add(sensorName);
-				}
-				json.endArray(); // end sensors
-
-				/*json.key("nearest_plots");
-				json.array();
-				String[] plots = plotInfo.nearest_plots;
-				for(String plot : plots) {
-					json.value(plot);
-				}
-				json.endArray(); // end nearest_plots*/
+				writeSensorArray(json, sensorsOfPlot.get(plotInfo.name), sensorIndexMap);
 
 				if(Double.isFinite(plotInfo.geoPosLatitude) && Double.isFinite(plotInfo.geoPosLongitude)) {
 					json.key("lat");
@@ -179,46 +242,20 @@ public class Handler_model extends MethodHandler {
 		json.endObject(); // end plots
 		json.key("stations");
 		json.object();
-		StationInfo[] stations = tsdb.getStations();
-		Arrays.sort(stations,(a,b)->String.CASE_INSENSITIVE_ORDER.compare(a.stationID, b.stationID));
-		for(StationInfo station: stations) {
+		for(StationInfo station : stationInfos) {
 			if(allStations.contains(station.stationID)) {
 				json.key(station.stationID);
 				json.object();
 				json.key("id");
 				json.value(station.stationID);				
 				json.key("sensors");
-				json.array();
-				String[] sensorNames = tsdb.getSensorNamesOfPlotWithVirtual(station.stationID);
-				for(String sensorName : sensorNames) {
-					json.value(sensorName);
-					allSensors.add(sensorName);
-				}
-				json.endArray(); // end sensors
+				writeSensorArray(json, sensorsOfStation.get(station.stationID), sensorIndexMap);
 				json.endObject(); // end plot
 			}
 		}
 		json.endObject(); // end stations
 		json.key("sensors");
 		json.object();		
-		Sensor[] sensors = tsdb.getSensors();
-		Map<String, Sensor> sensorMap = Arrays.asList(sensors).stream().collect(Collectors.toMap(Sensor::getName, Function.identity()));		
-		ArrayList<Sensor> sensorList = new ArrayList<Sensor>();
-		for(String sensorName : allSensors) {
-			Sensor sensor = sensorMap.get(sensorName);
-			if(sensor == null) {
-				if(!TsDBFactory.HIDE_INTENAL_SENSORS) {
-					sensor = new Sensor(sensorName);
-					sensor.internal = true; // sensors that do not exist in config are marked as internal
-					sensorList.add(sensor);
-				}
-			} else {
-				if(!sensor.internal || !TsDBFactory.HIDE_INTENAL_SENSORS) {
-					sensorList.add(sensor);
-				}
-			}
-		}
-		sensorList.sort((a,b)->String.CASE_INSENSITIVE_ORDER.compare(a.name, b.name));		
 		for(Sensor sensor : sensorList) {
 			json.key(sensor.name);
 			json.object();
@@ -469,7 +506,20 @@ public class Handler_model extends MethodHandler {
 		json.endObject(); // end
 	}
 
-
-
-
+	private static void writeSensorArray(JSONWriter json, String[] sensorNames, HashMap<String, Integer> sensorIndexMap) {
+		json.array();
+		if(sensorIndexMap == null) {
+			for(String sensorName : sensorNames) {
+				json.value(sensorName);
+			}
+		} else {
+			for(String sensorName : sensorNames) {
+				Integer sensorIndex = sensorIndexMap.get(sensorName);
+				if(sensorIndex != null) {
+					json.value(sensorIndex.intValue());
+				}
+			}
+		}
+		json.endArray();
+	}
 }

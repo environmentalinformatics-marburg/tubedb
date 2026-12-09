@@ -292,7 +292,7 @@ public class TimeSeriesLoaderBE {
 
 				//correct rawSensorName
 				String correctedSensorName = station.correctRawSensorName(rawSensorName, fileTimeInterval);				
-				String sensorName = station.translateInputSensorName(correctedSensorName,true);
+				String sensorName = station.translateInputSensorName(correctedSensorName, true);
 				//System.out.println(sensorHeader.name+"->"+sensorName);
 				if(sensorName != null && sensorName.equals("NaN")) { // ignore sensor
 					continue;
