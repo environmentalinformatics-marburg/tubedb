@@ -1,7 +1,6 @@
 package tsdb.dsl;
 
 
-import org.tinylog.Logger;
 import org.json.JSONWriter;
 
 import tsdb.dsl.formula.BooleanFormula;

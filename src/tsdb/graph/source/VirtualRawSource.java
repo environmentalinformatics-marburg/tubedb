@@ -5,9 +5,6 @@ import static tsdb.util.AssumptionCheck.throwNulls;
 import java.util.ArrayList;
 import java.util.List;
 
-
-import org.tinylog.Logger;
-
 import tsdb.Station;
 import tsdb.StationProperties;
 import tsdb.TsDB;
@@ -25,8 +22,6 @@ import tsdb.util.iterator.TsIterator;
  *
  */
 public class VirtualRawSource extends RawSource.Abstract {
-	@SuppressWarnings("unused")
-	
 
 	private final VirtualPlot virtualPlot;
 	private final String[] schema;

@@ -9,6 +9,7 @@ import org.tinylog.Logger;
 
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.remote.RemoteTsDB;
 import tsdb.remote.ServerTsDB;
 import tsdb.util.AggregationInterval;
@@ -88,7 +89,7 @@ public class ExperimentProcessing {
 					/*ZipExport zipExport = new ZipExport(remoteTsdb, region, sensorNames, plotIDs, aggregationInterval, dataQuality[i], interpolated[i], allinone, desc_sensor, desc_plot, desc_settings, col_plotid, col_timestamp, col_datetime, write_header, startTimestamp, endTimestamp, col_qualitycounter);
 					zipExport.writeToStream(NULL_OUTPUT_STREAM);*/
 					for(String plotID:plotIDs) {
-						remoteTsdb.plot(null, plotID, sensorNames, aggregationInterval[i], dataQuality[i], interpolated[i], startTimestamp, endTimestamp);
+						remoteTsdb.plot(null, plotID, sensorNames, aggregationInterval[i], QualitySettings.ofDataQuality(dataQuality[i]), interpolated[i], startTimestamp, endTimestamp);
 					}
 					System.out.println(Timer.stop(mode[i]));
 				}

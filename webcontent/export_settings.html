@@ -39,6 +39,20 @@ input:disabled+label{
 .spacer {flex:auto;}
 .center {flex:none;}
 .main {background-color:#f6f6f6;}
+
+/* Grid layout for quality & masks section */
+#div_quality {
+	display: grid;
+	grid-template-columns: max-content max-content;
+	gap: 10px 15px;
+	align-items: center;
+}
+#div_quality label {
+	text-align: right;
+}
+#div_quality select {
+	width: fit-content;
+}
 </style>
 
 </head>
@@ -122,14 +136,27 @@ On this page you can specify general setting of the time series generating proce
 
 <p>
 
+<h4>quality & masks</h4>
 <div id="div_quality">
-<label for="choose_quality">quality check of measured values</label>
-<select id="choose_quality">
-<option value="no">0: no quality check</option>
-<option value="physical">1: just physical range check</option>
-<option value="step">2: physical range + step range check</option>
-<option value="empirical">3: physical range + step + empirical check</option>
-</select>
+  <label for="choose_quality">quality checks of measured values</label>
+  <select id="choose_quality">
+    <option value="no">0: RAW (no quality check)</option>
+    <option value="physical">1: PHYSICAL (physical range check only)</option>
+    <option value="step">2: BASIC (physical + step range check)</option>
+    <option value="empirical">3: UNSUSPECT (physical + step + empirical check)</option>
+  </select>
+  <label for="mask_invalid" style="color: rgba(0,0,0,0.6); font-size: 0.75em;">apply invalid mask</label>
+  <select id="mask_invalid" style="color: rgba(0,0,0,0.6); font-size: 0.75em;"">
+    <option value="auto">auto (apply for quality level 2+)</option>
+    <option value="off">do not apply</option>
+    <option value="on">always apply</option>
+  </select>
+  <label for="mask_suspect" style="color: rgba(0,0,0,0.6); font-size: 0.75em;"">apply suspect mask</label>
+  <select id="mask_suspect" style="color: rgba(0,0,0,0.6); font-size: 0.75em;"">
+    <option value="auto">auto (apply for quality level 3)</option>
+    <option value="off">do not apply</option>
+    <option value="on">always apply</option>
+  </select>
 </div>
 
 </p>

@@ -6,6 +6,7 @@ import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.VirtualPlot;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -28,7 +29,7 @@ public class PlotStationQuery {
 		
 		//VirtualPlotStationRawSource node = VirtualPlotStationRawSource.of(tsdb, plotID, stationID, querySchema);
 		//VirtualPlotStationBase node = VirtualPlotStationBase.of(tsdb, plotID, stationID, querySchema, QueryPlan.getStationGen(tsdb, DataQuality.STEP));
-		Node node = QueryPlan.plot(tsdb, plotID+":"+stationID, querySchema, AggregationInterval.DAY, DataQuality.STEP, false);
+		Node node = QueryPlan.plot(tsdb, plotID+":"+stationID, querySchema, AggregationInterval.DAY, QualitySettings.ofDataQuality(DataQuality.STEP), false);
 		TsIterator it = node.get(null, null);
 		TimestampSeries tss = it.toTimestampSeries(plotID+":"+stationID);
 		System.out.println(tss);

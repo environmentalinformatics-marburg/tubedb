@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.tinylog.Logger;
 
+@SuppressWarnings("serial")
 public class Timers implements Serializable {
 	
 	public static final Timers DEFAULT = new Timers();

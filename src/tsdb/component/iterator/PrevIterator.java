@@ -1,8 +1,6 @@
 package tsdb.component.iterator;
 
 
-import org.tinylog.Logger;
-
 import tsdb.util.TsEntry;
 import tsdb.util.TsSchema;
 import tsdb.util.iterator.TsIterator;

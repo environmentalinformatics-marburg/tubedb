@@ -1,10 +1,5 @@
 package tsdb.dsl.printformula;
 
-
-import org.tinylog.Logger;
-
-import tsdb.dsl.FormulaVisitor1;
-
 public class PrintFormulaFunc extends PrintFormula {
 	
 

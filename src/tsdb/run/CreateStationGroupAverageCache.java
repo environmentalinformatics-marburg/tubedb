@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-
 import org.tinylog.Logger;
 
 import tsdb.Plot;
@@ -16,10 +15,9 @@ import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.component.Sensor;
 import tsdb.graph.QueryPlanGenerators;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Continuous;
 import tsdb.graph.node.ContinuousGen;
-import tsdb.graph.processing.Averaged;
-import tsdb.graph.processing.AveragedCounted;
 import tsdb.graph.processing.MedianCounted;
 import tsdb.graph.processing.Subtraction;
 import tsdb.util.DataQuality;
@@ -64,7 +62,7 @@ public class CreateStationGroupAverageCache {
 
 		long startRunTime = System.currentTimeMillis();
 
-		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, DataQuality.STEP);
+		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, QualitySettings.ofDataQuality(DataQuality.STEP));
 
 		for(String group:tsdb.getGeneralStationGroups()) {
 			Logger.info("create reference of group "+group);

@@ -9,6 +9,7 @@ import javax.imageio.ImageIO;
 
 import tsdb.TsDBFactory;
 import tsdb.component.SensorCategory;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.remote.RemoteTsDBFactory;
 import tsdb.remote.ServerTsDB;
 import tsdb.util.AggregationInterval;
@@ -36,7 +37,7 @@ public class ImageCreation {
 		Long start = null;
 		Long end = null;	
 		
-		TimestampSeries timestampseries = tsdb.plot(queryType, plotID, columnNames, aggregationInterval, dataQuality, interpolated, start, end);
+		TimestampSeries timestampseries = tsdb.plot(queryType, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated, start, end);
 		
 		System.out.println("size: "+timestampseries.entryList.size());
 		

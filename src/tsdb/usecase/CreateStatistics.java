@@ -5,6 +5,7 @@ import java.io.IOException;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.graph.processing.Statistics.StatisticsData;
 import tsdb.util.AggregationInterval;
@@ -35,7 +36,7 @@ public class CreateStatistics {
 				String[] schema = Util.toArray("Ta_200");
 				if(tsDB.isValidSchema(plotID, schema)) {
 					//Base base = Base.create(tsDB, plotID, schema, QueryPlan.getStationGen(tsDB, DataQuality.EMPIRICAL));
-					Node node = QueryPlan.plot(tsDB, plotID, schema, AggregationInterval.YEAR, DataQuality.EMPIRICAL, false);
+					Node node = QueryPlan.plot(tsDB, plotID, schema, AggregationInterval.YEAR, QualitySettings.ofDataQuality(DataQuality.EMPIRICAL), false);
 					tsdb.graph.processing.Statistics statistics = tsdb.graph.processing.Statistics.create(node);
 					StatisticsData statisticsData = statistics.get(null, null);
 					if(statisticsData!=null) {

@@ -8,11 +8,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
-import java.util.TreeMap;
-
-import javax.validation.constraints.NotNull;
-
 import java.util.Map.Entry;
 
 import org.tinylog.Logger;
@@ -21,15 +16,12 @@ import ch.randelshofer.fastdoubleparser.JavaFloatParser;
 import tsdb.Station;
 import tsdb.TsDB;
 import tsdb.component.SourceEntry;
-import tsdb.component.labeledproperty.LabeledProperty;
-import tsdb.component.labeledproperty.PropertyComputation;
 import tsdb.util.AbstractTable;
 import tsdb.util.AssumptionCheck;
 import tsdb.util.DataRow;
 import tsdb.util.Interval;
 import tsdb.util.StreamTable;
 import tsdb.util.TimeUtil;
-import tsdb.util.Util;
 
 /**
  * import generic CSV data into database.

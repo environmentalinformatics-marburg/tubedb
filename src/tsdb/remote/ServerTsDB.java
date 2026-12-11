@@ -32,6 +32,7 @@ import tsdb.component.Region;
 import tsdb.component.Sensor;
 import tsdb.component.SourceEntry;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.iterator.CollectingAggregator;
 import tsdb.iterator.DayCollectingAggregator;
@@ -39,7 +40,6 @@ import tsdb.iterator.EvaluatingAggregationIterator;
 import tsdb.iterator.MonthCollectingAggregator;
 import tsdb.iterator.WeekCollectingAggregator;
 import tsdb.iterator.YearCollectingAggregator;
-import tsdb.run.ClearLoadMasks;
 import tsdb.run.ConsoleRunner;
 import tsdb.run.command.ClearMasks;
 import tsdb.run.command.LoadMasks;
@@ -407,8 +407,8 @@ public class ServerTsDB implements RemoteTsDB {
 	//-------------------------------------- query
 
 	@Override
-	public TimestampSeries plots_aggregate(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) {
-		Node node = QueryPlan.plots_aggregate(tsdb, plotIDs, columnNames, aggregationInterval, dataQuality, interpolated);
+	public TimestampSeries plots_aggregate(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) {
+		Node node = QueryPlan.plots_aggregate(tsdb, plotIDs, columnNames, aggregationInterval, qualitySettings, interpolated);
 		if(node==null) {
 			return null;
 		}
@@ -421,8 +421,8 @@ public class ServerTsDB implements RemoteTsDB {
 	}
 
 	@Override
-	public TimestampSeries plots_casted(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) {
-		Node node = QueryPlan.plots_casted(tsdb, plotIDs, columnNames, aggregationInterval, dataQuality, interpolated);
+	public TimestampSeries plots_casted(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) {
+		Node node = QueryPlan.plots_casted(tsdb, plotIDs, columnNames, aggregationInterval, qualitySettings, interpolated);
 		if(node==null) {
 			return null;
 		}
@@ -435,11 +435,11 @@ public class ServerTsDB implements RemoteTsDB {
 	}
 
 	@Override
-	public TimestampSeries plot(String queryType, String plotID, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) {
+	public TimestampSeries plot(String queryType, String plotID, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) {
 		Node node = null;
 		//Logger.info("query " + TimeUtil.oleMinutesToText(start, end));
 		if(queryType==null||queryType.equals("standard")) {		
-			node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
+			node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, qualitySettings, interpolated);
 		} else if(queryType.equals("difference")) {
 			return null; //TODO remove
 			//node = QueryPlan.plotDifference(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
@@ -458,9 +458,9 @@ public class ServerTsDB implements RemoteTsDB {
 	}
 
 	@Override
-	public TimestampSeries plotQuartile(String plotID, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) {
+	public TimestampSeries plotQuartile(String plotID, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) {
 
-		Node node = QueryPlan.plot(tsdb, plotID, columnNames, AggregationInterval.HOUR, dataQuality, interpolated);		
+		Node node = QueryPlan.plot(tsdb, plotID, columnNames, AggregationInterval.HOUR, qualitySettings, interpolated);		
 		if(node==null) {
 			return null;
 		}
@@ -814,7 +814,7 @@ public class ServerTsDB implements RemoteTsDB {
 						if(tsdb.isValidSchemaWithVirtualSensors(plotID, schema)) {
 							schema = tsdb.supplementSchema(plotID, schema);
 							//Logger.info("status get: " + Arrays.toString(schema));
-							node = QueryPlan.plot(tsdb, plotID, schema, AggregationInterval.RAW, DataQuality.Na, false);
+							node = QueryPlan.plot(tsdb, plotID, schema, AggregationInterval.RAW, QualitySettings.ofDataQuality(DataQuality.Na), false);
 						}
 					}
 					if(node == null ){
@@ -830,7 +830,7 @@ public class ServerTsDB implements RemoteTsDB {
 						if(tsdb.isValidSchemaWithVirtualSensors(plotID, schema)) {
 							schema = tsdb.supplementSchema(schema, getSensorNamesOfPlotWithVirtual(plotID));
 							//Logger.info("status get: " + Arrays.toString(schema));
-							node = QueryPlan.plot(tsdb, plotID, schema, AggregationInterval.RAW, DataQuality.Na, false);
+							node = QueryPlan.plot(tsdb, plotID, schema, AggregationInterval.RAW, QualitySettings.ofDataQuality(DataQuality.Na), false);
 						}
 					}
 					if(node != null ) {
@@ -883,7 +883,7 @@ public class ServerTsDB implements RemoteTsDB {
 					String[] validSchema =  tsdb.getValidSchemaWithVirtualSensors(plotID, supplementedSchema);
 					if(validSchema.length > 0) {
 						//Logger.info(plotID + "   " + sensorName + " --> " + Arrays.toString(validSchema));
-						Node node = QueryPlan.plot(tsdb, plotID, validSchema, AggregationInterval.RAW, DataQuality.Na, false);
+						Node node = QueryPlan.plot(tsdb, plotID, validSchema, AggregationInterval.RAW, QualitySettings.ofDataQuality(DataQuality.Na), false);
 						if(node != null) {	
 							//Logger.info("node " + node);
 							//int[] timeInterval = node.getSensorTimeInterval(sensorName);

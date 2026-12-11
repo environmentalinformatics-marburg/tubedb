@@ -5,9 +5,6 @@ import static tsdb.util.AssumptionCheck.throwNulls;
 import java.util.ArrayList;
 import java.util.List;
 
-
-import org.tinylog.Logger;
-
 import tsdb.Station;
 import tsdb.StationProperties;
 import tsdb.TsDB;
@@ -27,8 +24,6 @@ import tsdb.util.iterator.TsIterator;
  *
  */
 public class VirtualPlotStationBase extends Base.Abstract  {
-	@SuppressWarnings("unused")
-	
 
 	private final VirtualPlot virtualPlot; // not null
 	private final Node source;  // not null

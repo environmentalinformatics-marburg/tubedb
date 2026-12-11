@@ -14,8 +14,7 @@ public class TsaImport {
 	
 
 	public static void readDirectoryRecursive(TsDB tsdb, Path rootDirectory) {
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(rootDirectory);
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(rootDirectory)) {
 			for(Path subPath:ds) {
 				if(Files.isDirectory(subPath)) {
 					Logger.info("read directory "+subPath);

@@ -5,6 +5,7 @@ import java.rmi.RemoteException;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.iterator.ProjectionFillIterator;
 import tsdb.util.AggregationInterval;
@@ -21,7 +22,7 @@ public class TestingQualityCounters {
 		AggregationInterval aggregationInterval = AggregationInterval.MONTH;
 		DataQuality dataQuality = DataQuality.Na;
 		boolean interpolated = true;
-		Node node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);		
+		Node node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);		
 		TsIterator it = node.get(null, null);
 		/*NodeGen stationGen = QueryPlan.getStationGen(tsdb, dataQuality);
 		TsIterator it = stationGen.get("HEG01", columnNames).get(null, null);*/

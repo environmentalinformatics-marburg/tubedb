@@ -33,8 +33,8 @@ import com.opencsv.CSVWriter;
 
 import tsdb.component.Region;
 import tsdb.component.Sensor;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.util.AggregationInterval;
-import tsdb.util.DataQuality;
 import tsdb.util.TimeUtil;
 import tsdb.util.Util;
 import tsdb.util.iterator.TimestampSeries;
@@ -55,7 +55,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 	private String[] sensorNames;
 	private final String[] plotIDs;
 	private final AggregationInterval aggregationInterval;
-	private final DataQuality dataQuality;
+	private final QualitySettings qualitySettings;
 	private final boolean interpolated;
 	private final boolean allInOne;
 	private final boolean validate_sensors = true; // filter sensors based on selected plots
@@ -72,7 +72,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 
 	private int processedPlots = 0;
 
-	public ZipExport(RemoteTsDB tsdb, Region region, String[] sensorNames, String[] plotIDs, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, boolean allinone, boolean desc_sensor, boolean desc_plot, boolean desc_settings, boolean col_plotid, boolean col_timestamp, boolean col_datetime, boolean write_header, Long startTimestamp, Long endTimestamp, boolean col_qualitycounter, boolean plots_separate, boolean plots_aggregate, boolean col_year, boolean col_month, boolean col_day, boolean col_hour, boolean col_day_of_year, boolean casted) {
+	public ZipExport(RemoteTsDB tsdb, Region region, String[] sensorNames, String[] plotIDs, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, boolean allinone, boolean desc_sensor, boolean desc_plot, boolean desc_settings, boolean col_plotid, boolean col_timestamp, boolean col_datetime, boolean write_header, Long startTimestamp, Long endTimestamp, boolean col_qualitycounter, boolean plots_separate, boolean plots_aggregate, boolean col_year, boolean col_month, boolean col_day, boolean col_hour, boolean col_day_of_year, boolean casted) {
 		super(col_plotid, col_timestamp, col_datetime, col_qualitycounter, col_year, col_month, col_day, col_hour, col_day_of_year);
 		throwNull(tsdb);
 		this.tsdb = tsdb;
@@ -105,7 +105,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 
 		this.plotIDs = plotIDs;
 		this.aggregationInterval = aggregationInterval;
-		this.dataQuality = dataQuality;
+		this.qualitySettings = qualitySettings;
 		this.interpolated = interpolated;
 		this.allInOne = allinone;
 		this.desc_sensor = desc_sensor;
@@ -229,7 +229,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 					writeCSVHeader(bufferedWriter, sensorNames, false);
 				}
 				try {
-					TimestampSeries timeseries = tsdb.plots_aggregate(plotIDs, sensorNames, aggregationInterval, dataQuality, interpolated, startTimestamp, endTimestamp);
+					TimestampSeries timeseries = tsdb.plots_aggregate(plotIDs, sensorNames, aggregationInterval, qualitySettings, interpolated, startTimestamp, endTimestamp);
 					String plots_aggregated_name = "mean";
 					if(timeseries!=null) {								
 						writeTimeseries(timeseries, plots_aggregated_name, sensorNames, aggregationInterval, bufferedWriter, false);	
@@ -253,7 +253,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 						OutputStreamWriter writer = new OutputStreamWriter(zipOutputStream, StandardCharsets.UTF_8);
 						BufferedWriter bufferedWriter = new BufferedWriter(writer);
 						try {
-							TimestampSeries timeseries = tsdb.plots_casted(plotIDs, sensorNames, aggregationInterval, dataQuality, interpolated, startTimestamp, endTimestamp);
+							TimestampSeries timeseries = tsdb.plots_casted(plotIDs, sensorNames, aggregationInterval, qualitySettings, interpolated, startTimestamp, endTimestamp);
 							String plots_casted_name = "casted";
 							if(timeseries != null) {
 								String[] castedSensorNames = timeseries.sensorNames;
@@ -285,7 +285,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 							try {
 								String[] schema = tsdb.getValidSchemaWithVirtualSensors(plotID, sensorNames);
 								if(!Util.empty(schema)) {
-									TimestampSeries timeseries = tsdb.plot(null,plotID, schema, aggregationInterval, dataQuality, interpolated, startTimestamp, endTimestamp);
+									TimestampSeries timeseries = tsdb.plot(null,plotID, schema, aggregationInterval, qualitySettings, interpolated, startTimestamp, endTimestamp);
 									if(timeseries!=null) {								
 										writeTimeseries(timeseries, plotID, sensorNames, aggregationInterval, bufferedWriter, col_plotid);	
 									} else {
@@ -309,7 +309,7 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 						try {
 							String[] schema = tsdb.getValidSchemaWithVirtualSensors(plotID, sensorNames);
 							if(!Util.empty(schema)) {
-								TimestampSeries timeseries = tsdb.plot(null,plotID, schema, aggregationInterval, dataQuality, interpolated, startTimestamp, endTimestamp);
+								TimestampSeries timeseries = tsdb.plot(null,plotID, schema, aggregationInterval, qualitySettings, interpolated, startTimestamp, endTimestamp);
 								if(timeseries!=null) {
 									zipOutputStream.putNextEntry(new ZipEntry(plotID+".csv"));
 									OutputStreamWriter writer = new OutputStreamWriter(zipOutputStream, StandardCharsets.UTF_8);
@@ -394,7 +394,9 @@ public class ZipExport extends TimestampSeriesCSVwriter{
 			map.put("time interval", timeMap);
 
 			map.put("aggregation", aggregationInterval.getText());
-			map.put("quality check", dataQuality.getText());
+			map.put("quality check", qualitySettings.dataQuality.getText());
+			map.put("invalid mask", qualitySettings.shouldApplyInvalidMask());
+			map.put("suspect mask", qualitySettings.shouldApplySuspectMask());
 			map.put("interpolation", interpolated);
 
 			List<String> columnlist = new ArrayList<String>();

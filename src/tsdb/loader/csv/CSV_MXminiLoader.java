@@ -9,7 +9,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import org.tinylog.Logger;
 
@@ -22,13 +21,10 @@ import ch.randelshofer.fastdoubleparser.JavaFloatParser;
 import tsdb.Station;
 import tsdb.TsDB;
 import tsdb.component.SourceEntry;
-import tsdb.component.labeledproperty.LabeledProperty;
-import tsdb.component.labeledproperty.PropertyComputation;
 import tsdb.util.AssumptionCheck;
 import tsdb.util.DataRow;
 import tsdb.util.Interval;
 import tsdb.util.TimeUtil;
-import tsdb.util.Util;
 
 public class CSV_MXminiLoader {	
 

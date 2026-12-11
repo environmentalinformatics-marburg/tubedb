@@ -3,9 +3,6 @@ package tsdb.component.iterator;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.TsEntry;
 import tsdb.util.iterator.InputIterator;
 import tsdb.util.iterator.TsIterator;

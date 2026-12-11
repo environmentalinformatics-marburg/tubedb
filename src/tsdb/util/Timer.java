@@ -10,6 +10,7 @@ import java.util.Iterator;
  * @author woellauer
  *
  */
+@SuppressWarnings("serial")
 public final class Timer implements AutoCloseable, Serializable, Iterable<Timer> {
 	private static final Timers TIMERS = Timers.DEFAULT;
 

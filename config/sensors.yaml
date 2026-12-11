@@ -7261,8 +7261,7 @@ Tw_324:
 
 
 
-
-# generated 2026-09-24 BEClimwood SMT
+# generated 2026-12-10 BEClimwood SMT VIP
 
 Tw_TB0_SMT:
   description: BEClimwood wood temperature SMT TB0
@@ -7282,10 +7281,12 @@ WM_TB0_SMT:
 Perm_TB0_SMT:
   description: BEClimwood Perm SMT TB0
   aggregation: average
+  visibility: internal
 
 counts_TB0_SMT:
   description: BEClimwood counts SMT TB0
   aggregation: average
+  visibility: internal
 
 Ts_TB0_SMT:
   description: BEClimwood soil temperature SMT TB0
@@ -7305,10 +7306,12 @@ SM_TB0_SMT:
 Perm_TB0_SMT_02:
   description: BEClimwood Perm SMT_02 TB0
   aggregation: average
+  visibility: internal
 
 counts_TB0_SMT_02:
   description: BEClimwood counts SMT_02 TB0
   aggregation: average
+  visibility: internal
 
 
 Tw_TB1_SMT:
@@ -7329,10 +7332,12 @@ WM_TB1_SMT:
 Perm_TB1_SMT:
   description: BEClimwood Perm SMT TB1
   aggregation: average
+  visibility: internal
 
 counts_TB1_SMT:
   description: BEClimwood counts SMT TB1
   aggregation: average
+  visibility: internal
 
 Ts_TB1_SMT:
   description: BEClimwood soil temperature SMT TB1
@@ -7352,10 +7357,12 @@ SM_TB1_SMT:
 Perm_TB1_SMT_02:
   description: BEClimwood Perm SMT_02 TB1
   aggregation: average
+  visibility: internal
 
 counts_TB1_SMT_02:
   description: BEClimwood counts SMT_02 TB1
   aggregation: average
+  visibility: internal
 
 
 Tw_TB2_SMT:
@@ -7376,10 +7383,12 @@ WM_TB2_SMT:
 Perm_TB2_SMT:
   description: BEClimwood Perm SMT TB2
   aggregation: average
+  visibility: internal
 
 counts_TB2_SMT:
   description: BEClimwood counts SMT TB2
   aggregation: average
+  visibility: internal
 
 Ts_TB2_SMT:
   description: BEClimwood soil temperature SMT TB2
@@ -7399,10 +7408,12 @@ SM_TB2_SMT:
 Perm_TB2_SMT_02:
   description: BEClimwood Perm SMT_02 TB2
   aggregation: average
+  visibility: internal
 
 counts_TB2_SMT_02:
   description: BEClimwood counts SMT_02 TB2
   aggregation: average
+  visibility: internal
 
 
 Tw_TK0_SMT:
@@ -7423,10 +7434,12 @@ WM_TK0_SMT:
 Perm_TK0_SMT:
   description: BEClimwood Perm SMT TK0
   aggregation: average
+  visibility: internal
 
 counts_TK0_SMT:
   description: BEClimwood counts SMT TK0
   aggregation: average
+  visibility: internal
 
 Ts_TK0_SMT:
   description: BEClimwood soil temperature SMT TK0
@@ -7446,10 +7459,12 @@ SM_TK0_SMT:
 Perm_TK0_SMT_02:
   description: BEClimwood Perm SMT_02 TK0
   aggregation: average
+  visibility: internal
 
 counts_TK0_SMT_02:
   description: BEClimwood counts SMT_02 TK0
   aggregation: average
+  visibility: internal
 
 
 Tw_TK1_SMT:
@@ -7470,10 +7485,12 @@ WM_TK1_SMT:
 Perm_TK1_SMT:
   description: BEClimwood Perm SMT TK1
   aggregation: average
+  visibility: internal
 
 counts_TK1_SMT:
   description: BEClimwood counts SMT TK1
   aggregation: average
+  visibility: internal
 
 Ts_TK1_SMT:
   description: BEClimwood soil temperature SMT TK1
@@ -7493,10 +7510,12 @@ SM_TK1_SMT:
 Perm_TK1_SMT_02:
   description: BEClimwood Perm SMT_02 TK1
   aggregation: average
+  visibility: internal
 
 counts_TK1_SMT_02:
   description: BEClimwood counts SMT_02 TK1
   aggregation: average
+  visibility: internal
 
 
 Tw_TK2_SMT:
@@ -7517,10 +7536,12 @@ WM_TK2_SMT:
 Perm_TK2_SMT:
   description: BEClimwood Perm SMT TK2
   aggregation: average
+  visibility: internal
 
 counts_TK2_SMT:
   description: BEClimwood counts SMT TK2
   aggregation: average
+  visibility: internal
 
 Ts_TK2_SMT:
   description: BEClimwood soil temperature SMT TK2
@@ -7540,10 +7561,12 @@ SM_TK2_SMT:
 Perm_TK2_SMT_02:
   description: BEClimwood Perm SMT_02 TK2
   aggregation: average
+  visibility: internal
 
 counts_TK2_SMT_02:
   description: BEClimwood counts SMT_02 TK2
   aggregation: average
+  visibility: internal
 
 
 Tw_CB0_SMT:
@@ -7564,10 +7587,12 @@ WM_CB0_SMT:
 Perm_CB0_SMT:
   description: BEClimwood Perm SMT CB0
   aggregation: average
+  visibility: internal
 
 counts_CB0_SMT:
   description: BEClimwood counts SMT CB0
   aggregation: average
+  visibility: internal
 
 Ts_CB0_SMT:
   description: BEClimwood soil temperature SMT CB0
@@ -7587,10 +7612,12 @@ SM_CB0_SMT:
 Perm_CB0_SMT_02:
   description: BEClimwood Perm SMT_02 CB0
   aggregation: average
+  visibility: internal
 
 counts_CB0_SMT_02:
   description: BEClimwood counts SMT_02 CB0
   aggregation: average
+  visibility: internal
 
 
 Tw_CB1_SMT:
@@ -7611,10 +7638,12 @@ WM_CB1_SMT:
 Perm_CB1_SMT:
   description: BEClimwood Perm SMT CB1
   aggregation: average
+  visibility: internal
 
 counts_CB1_SMT:
   description: BEClimwood counts SMT CB1
   aggregation: average
+  visibility: internal
 
 Ts_CB1_SMT:
   description: BEClimwood soil temperature SMT CB1
@@ -7634,10 +7663,12 @@ SM_CB1_SMT:
 Perm_CB1_SMT_02:
   description: BEClimwood Perm SMT_02 CB1
   aggregation: average
+  visibility: internal
 
 counts_CB1_SMT_02:
   description: BEClimwood counts SMT_02 CB1
   aggregation: average
+  visibility: internal
 
 
 Tw_CB2_SMT:
@@ -7658,10 +7689,12 @@ WM_CB2_SMT:
 Perm_CB2_SMT:
   description: BEClimwood Perm SMT CB2
   aggregation: average
+  visibility: internal
 
 counts_CB2_SMT:
   description: BEClimwood counts SMT CB2
   aggregation: average
+  visibility: internal
 
 Ts_CB2_SMT:
   description: BEClimwood soil temperature SMT CB2
@@ -7681,10 +7714,12 @@ SM_CB2_SMT:
 Perm_CB2_SMT_02:
   description: BEClimwood Perm SMT_02 CB2
   aggregation: average
+  visibility: internal
 
 counts_CB2_SMT_02:
   description: BEClimwood counts SMT_02 CB2
   aggregation: average
+  visibility: internal
 
 
 Tw_CK0_SMT:
@@ -7705,10 +7740,12 @@ WM_CK0_SMT:
 Perm_CK0_SMT:
   description: BEClimwood Perm SMT CK0
   aggregation: average
+  visibility: internal
 
 counts_CK0_SMT:
   description: BEClimwood counts SMT CK0
   aggregation: average
+  visibility: internal
 
 Ts_CK0_SMT:
   description: BEClimwood soil temperature SMT CK0
@@ -7728,10 +7765,12 @@ SM_CK0_SMT:
 Perm_CK0_SMT_02:
   description: BEClimwood Perm SMT_02 CK0
   aggregation: average
+  visibility: internal
 
 counts_CK0_SMT_02:
   description: BEClimwood counts SMT_02 CK0
   aggregation: average
+  visibility: internal
 
 
 Tw_CK1_SMT:
@@ -7752,10 +7791,12 @@ WM_CK1_SMT:
 Perm_CK1_SMT:
   description: BEClimwood Perm SMT CK1
   aggregation: average
+  visibility: internal
 
 counts_CK1_SMT:
   description: BEClimwood counts SMT CK1
   aggregation: average
+  visibility: internal
 
 Ts_CK1_SMT:
   description: BEClimwood soil temperature SMT CK1
@@ -7775,10 +7816,12 @@ SM_CK1_SMT:
 Perm_CK1_SMT_02:
   description: BEClimwood Perm SMT_02 CK1
   aggregation: average
+  visibility: internal
 
 counts_CK1_SMT_02:
   description: BEClimwood counts SMT_02 CK1
   aggregation: average
+  visibility: internal
 
 
 Tw_CK2_SMT:
@@ -7799,10 +7842,12 @@ WM_CK2_SMT:
 Perm_CK2_SMT:
   description: BEClimwood Perm SMT CK2
   aggregation: average
+  visibility: internal
 
 counts_CK2_SMT:
   description: BEClimwood counts SMT CK2
   aggregation: average
+  visibility: internal
 
 Ts_CK2_SMT:
   description: BEClimwood soil temperature SMT CK2
@@ -7822,10 +7867,13 @@ SM_CK2_SMT:
 Perm_CK2_SMT_02:
   description: BEClimwood Perm SMT_02 CK2
   aggregation: average
+  visibility: internal
 
 counts_CK2_SMT_02:
   description: BEClimwood counts SMT_02 CK2
   aggregation: average
+  visibility: internal
+
 
 # 2026-1021  added diagnostic sensors
 

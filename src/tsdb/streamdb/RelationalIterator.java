@@ -7,9 +7,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.DataEntry;
 import tsdb.util.TsEntry;
 import tsdb.util.TsSchema;
@@ -25,8 +22,6 @@ import tsdb.util.processingchain.ProcessingChainEntry;
  *
  */
 public class RelationalIterator extends TsIterator {
-	@SuppressWarnings("unused")
-	
 
 	private final StreamIterator[] iterators;
 	private TsEntry curr;

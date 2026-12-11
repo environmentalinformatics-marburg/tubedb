@@ -3,9 +3,6 @@ package tsdb.util.gui;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.AggregationInterval;
 import tsdb.util.Pair;
 import tsdb.util.TimeUtil;
@@ -15,8 +12,6 @@ import tsdb.util.gui.TimeSeriesPainter.PosVerical;
 import tsdb.util.iterator.TimestampSeries;
 
 public class TimeSeriesHeatMap {
-	@SuppressWarnings("unused")
-	
 
 	private final TimestampSeries ts;
 

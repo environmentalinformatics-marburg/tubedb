@@ -26,12 +26,12 @@ public class TestingKiliDirectoryRead {
 
 	public static void loadDirectoryOfAllExploratories_structure_kili(Path kiliPath) {
 		System.out.println("loadDirectoryOfAllExploratories_structure_kili:\t"+kiliPath);
-		try {
-			DirectoryStream<Path> stream = Files.newDirectoryStream(kiliPath);
+		try (DirectoryStream<Path> stream = Files.newDirectoryStream(kiliPath)) {
 			for(Path path:stream) {
-				DirectoryStream<Path> subStream = Files.newDirectoryStream(path,"ra*");
-				for(Path subPath:subStream) {
-					loadOneDirectory_structure_kili(subPath);
+				try (DirectoryStream<Path> subStream = Files.newDirectoryStream(path,"ra*")) {
+					for(Path subPath:subStream) {
+						loadOneDirectory_structure_kili(subPath);
+					}
 				}
 			}
 		} catch (IOException e) {

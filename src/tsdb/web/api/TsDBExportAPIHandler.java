@@ -32,6 +32,8 @@ import org.json.JSONWriter;
 import tsdb.TsDBFactory;
 import tsdb.component.Region;
 import tsdb.component.Sensor;
+import tsdb.graph.QueryPlanGenerators.MaskOption;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.remote.RemoteTsDB;
 import tsdb.remote.ZipExport;
 import tsdb.util.AggregationInterval;
@@ -297,7 +299,11 @@ public class TsDBExportAPIHandler extends AbstractHandler {
 		json.key("timestep");
 		json.value(model.aggregationInterval.getText());
 		json.key("quality");
-		json.value(model.quality.getText());
+		json.value(model.qualitySettings.dataQuality.getText());
+		json.key("invalid_mask");
+		json.value(model.qualitySettings.invalidMask.getText());	
+		json.key("suspect_mask");
+		json.value(model.qualitySettings.suspectMask.getText());		
 		json.key("col_plotid");
 		json.value(model.col_plotid);
 		json.key("col_timestamp");
@@ -360,6 +366,7 @@ public class TsDBExportAPIHandler extends AbstractHandler {
 	private boolean apply_settings(BufferedReader reader, ExportModel model) {
 		try {
 			String line = reader.readLine();
+			Logger.info(line);
 			JSONObject json = new JSONObject(line);
 			model.interpolate = json.getBoolean("interpolate");
 			model.desc_sensor = json.getBoolean("desc_sensor");
@@ -367,7 +374,7 @@ public class TsDBExportAPIHandler extends AbstractHandler {
 			model.desc_settings = json.getBoolean("desc_settings");
 			model.allinone = json.getBoolean("allinone");
 			model.aggregationInterval = AggregationInterval.parse(json.getString("timestep"));
-			model.quality = DataQuality.parse(json.getString("quality"));
+			model.qualitySettings = model.qualitySettings.withDataQuality(DataQuality.parse(json.getString("quality")));
 			model.col_plotid = json.getBoolean("col_plotid");
 			model.col_timestamp = json.getBoolean("col_timestamp");			
 			model.col_year = json.optBoolean("col_year", model.col_year);
@@ -378,6 +385,14 @@ public class TsDBExportAPIHandler extends AbstractHandler {
 			model.col_datetime = json.getBoolean("col_datetime");
 			model.col_qualitycounter = json.getBoolean("col_qualitycounter");
 			model.write_header = json.getBoolean("write_header");
+			
+			if(json.has("invalid_mask")) {
+				model.qualitySettings = model.qualitySettings.withInvalidMask(MaskOption.parseText(json.getString("invalid_mask")));
+			}
+			
+			if(json.has("suspect_mask")) {
+				model.qualitySettings = model.qualitySettings.withSuspectMask(MaskOption.parseText(json.getString("suspect_mask")));
+			}
 			
 			if(json.has("spatial_aggregation")) {
 				model.spatial_aggregation = SpatialAggregation.parseText(json.getString("spatial_aggregation"));
@@ -474,7 +489,7 @@ public class TsDBExportAPIHandler extends AbstractHandler {
 			String[] sensorNames = tsdb.supplementSchema(model.sensors, availableSensorNames.toArray(new String[0]));
 
 			AggregationInterval aggregationInterval = model.aggregationInterval;
-			DataQuality dataQuality = model.quality;
+			QualitySettings qualitySettings = model.qualitySettings;
 			boolean interpolated = model.interpolate;
 			boolean allinone = model.allinone;
 			boolean desc_sensor = model.desc_sensor;
@@ -487,7 +502,7 @@ public class TsDBExportAPIHandler extends AbstractHandler {
 			boolean write_header = model.write_header;
 			Pair<Long, Long> timespan = model.getTimespan();
 
-			ZipExport zipexport = new ZipExport(tsdb, region, sensorNames, plotIDs, aggregationInterval, dataQuality, interpolated, allinone,desc_sensor,desc_plot,desc_settings,col_plotid,col_timestamp,col_datetime,write_header,timespan.a,timespan.b,col_qualitycounter, model.spatial_aggregation.isSeparate(), model.spatial_aggregation.isAggregated(), model.col_year, model.col_month, model.col_day, model.col_hour, model.col_day_of_year, model.casted);
+			ZipExport zipexport = new ZipExport(tsdb, region, sensorNames, plotIDs, aggregationInterval, qualitySettings, interpolated, allinone,desc_sensor,desc_plot,desc_settings,col_plotid,col_timestamp,col_datetime,write_header,timespan.a,timespan.b,col_qualitycounter, model.spatial_aggregation.isSeparate(), model.spatial_aggregation.isAggregated(), model.col_year, model.col_month, model.col_day, model.col_hour, model.col_day_of_year, model.casted);
 			boolean ret = zipexport.writeToStream(outputstream);
 			return ret;
 		} catch (IOException e) {

@@ -2,8 +2,6 @@ package tsdb.dsl.formula;
 
 import org.antlr.v4.runtime.tree.ParseTree;
 
-import org.tinylog.Logger;
-
 import tsdb.dsl.FormulaASTVisitor;
 import tsdb.dsl.FormulaBaseVisitor;
 import tsdb.dsl.FormulaParser.EqualContext;

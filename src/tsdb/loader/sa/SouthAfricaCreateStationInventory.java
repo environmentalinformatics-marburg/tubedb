@@ -48,8 +48,7 @@ public class SouthAfricaCreateStationInventory {
 
 		System.out.println("read ACS");
 
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SAWS/ACS"));
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SAWS/ACS"))) {
 			for(Path filepath:ds) {
 				readOneFileACS(filepath);
 			}
@@ -59,8 +58,7 @@ public class SouthAfricaCreateStationInventory {
 
 		System.out.println("read ARS");
 
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SAWS/ARS"));
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SAWS/ARS"))) {
 			for(Path filepath:ds) {
 				readOneFileARS(filepath);
 			}
@@ -71,8 +69,7 @@ public class SouthAfricaCreateStationInventory {
 		
 		System.out.println("read SASSCAL");
 
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SASSCAL"));
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SASSCAL"))) {
 			for(Path filepath:ds) {
 				readOneFileSASSCAL(filepath);
 			}
@@ -82,8 +79,7 @@ public class SouthAfricaCreateStationInventory {
 		
 		System.out.println("read SASSCAL_2016_11_13");
 
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SASSCAL_2016_11_13"));
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SASSCAL_2016_11_13"))) {
 			for(Path filepath:ds) {
 				readOneFileSASSCAL(filepath);
 			}
@@ -93,8 +89,7 @@ public class SouthAfricaCreateStationInventory {
 
 		System.out.println("read SASSCAL type 2");
 
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SASSCAL_type_2"));
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(Paths.get("C:/timeseriesdatabase_source/sa/SASSCAL_type_2"))) {
 			for(Path filepath:ds) {
 				readOneFileSASSCAL_type_2(filepath);
 			}

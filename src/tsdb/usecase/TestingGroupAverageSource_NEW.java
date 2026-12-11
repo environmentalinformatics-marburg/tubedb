@@ -6,6 +6,7 @@ import org.tinylog.Logger;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.graph.source.GroupAverageSource_NEW;
 import tsdb.util.AggregationInterval;
@@ -28,7 +29,7 @@ public class TestingGroupAverageSource_NEW {
 		AggregationInterval aggregationInterval = AggregationInterval.HOUR;
 		DataQuality dataQuality = DataQuality.EMPIRICAL;
 		boolean interpolated = false;
-		Node source = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
+		Node source = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 
 		TsIterator it = source.get(null, null);
 		if(it!=null) {

@@ -2,9 +2,6 @@ package tsdb.util.iterator;
 
 import java.util.Arrays;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.DataQuality;
 import tsdb.util.TsEntry;
 import tsdb.util.TsSchema;
@@ -21,9 +18,6 @@ public class Virtual_P_RT_NRT_Iterator extends InputIterator {
 	
 	private static float MAX_DELTA = 15;
 	
-	@SuppressWarnings("unused")
-	
-
 	private final int pos_P_container_RT;
 	private final int pos_P_RT_NRT;
 

@@ -16,6 +16,7 @@ import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
 import tsdb.graph.QueryPlanGenerators;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Continuous;
 import tsdb.graph.node.ContinuousGen;
 import tsdb.graph.processing.Addition;
@@ -41,7 +42,7 @@ public class EmpiricalMinDiffAnalysis {
 	public static void main(String[] args) {
 		TsDB tsdb = TsDBFactory.createDefault();
 
-		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, DataQuality.STEP);
+		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, QualitySettings.ofDataQuality(DataQuality.STEP));
 
 		String sensorName = "Ta_200";
 

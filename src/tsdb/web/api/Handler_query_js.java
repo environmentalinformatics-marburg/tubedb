@@ -15,6 +15,8 @@ import org.tinylog.Logger;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import tsdb.graph.QueryPlanGenerators.MaskOption;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.remote.RemoteTsDB;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -37,11 +39,19 @@ public class Handler_query_js extends MethodHandler {
 			JSONObject jsonReq = new JSONObject(new JSONTokener(request.getReader()));
 			JSONObject jsonSettings = jsonReq.getJSONObject("settings");
 			String timeAggregation = jsonSettings.getString("timeAggregation");
-			String quality = jsonSettings.getString("quality");
 			boolean interpolation = jsonSettings.optBoolean("interpolation", false);
 
 			AggregationInterval agg = AggregationInterval.parse(timeAggregation);
-			DataQuality dataQuality = DataQuality.parse(quality);
+
+			QualitySettings qualitySettings = QualitySettings.ofDataQuality(DataQuality.parse(jsonSettings.getString("quality")));
+
+			if(jsonSettings.has("invalid_mask")) {
+				qualitySettings = qualitySettings.withInvalidMask(MaskOption.parseText(jsonSettings.getString("invalid_mask")));
+			}
+
+			if(jsonSettings.has("suspect_mask")) {
+				qualitySettings = qualitySettings.withSuspectMask(MaskOption.parseText(jsonSettings.getString("suspect_mask")));
+			}
 
 			Long startTime = null;
 			Long endTime = null;
@@ -91,7 +101,7 @@ public class Handler_query_js extends MethodHandler {
 
 				String[] supplementedSchema = tsdb.supplementSchema(schema, tsdb.getSensorNamesOfPlotWithVirtual(plot));			
 				String[] validSchema =  tsdb.getValidSchemaWithVirtualSensors(plot, supplementedSchema);
-				resultTs = tsdb.plot(null, plot, validSchema, agg, dataQuality, interpolation, startTime, endTime);
+				resultTs = tsdb.plot(null, plot, validSchema, agg, qualitySettings, interpolation, startTime, endTime);
 
 				if(resultTs == null) {
 					resultTs = new TimestampSeries(plot, validSchema, new ArrayList<TsEntry>());
@@ -114,7 +124,7 @@ public class Handler_query_js extends MethodHandler {
 
 					String[] supplementedSchema = tsdb.supplementSchema(schema, tsdb.getSensorNamesOfPlotWithVirtual(plot));			
 					String[] validSchema =  tsdb.getValidSchemaWithVirtualSensors(plot, supplementedSchema);
-					tss[i] = tsdb.plot(null, plot, validSchema, agg, dataQuality, interpolation, startTime, endTime);
+					tss[i] = tsdb.plot(null, plot, validSchema, agg, qualitySettings, interpolation, startTime, endTime);
 
 					if(tss[i] == null) {
 						tss[i] = new TimestampSeries(plot, validSchema, new ArrayList<TsEntry>());

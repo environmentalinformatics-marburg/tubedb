@@ -1,16 +1,12 @@
 package tsdb.usecase;
 
 
-import org.tinylog.Logger;
-
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.streamdb.StreamIterator;
 import tsdb.util.DataEntry;
 
 public class TestingSouthAfricaQuery {
-	@SuppressWarnings("unused")
-	
 
 	public static void main(String[] args) {
 

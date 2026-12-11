@@ -1,16 +1,12 @@
 package tsdb.usecase;
 
 
-import org.tinylog.Logger;
-
 import tsdb.TsDBFactory;
 import tsdb.streamdb.StreamDB;
 import tsdb.streamdb.StreamIterator;
 import tsdb.util.DataEntry;
 
 public class TestingRelationalIterator {
-	@SuppressWarnings("unused")
-	
 
 	public static void main(String[] args) {
 		long time_start = System.currentTimeMillis();

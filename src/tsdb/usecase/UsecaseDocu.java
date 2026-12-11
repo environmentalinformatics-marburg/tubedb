@@ -5,6 +5,7 @@ import java.rmi.RemoteException;
 import tsdb.Station;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Continuous;
 import tsdb.graph.node.Node;
 import tsdb.graph.processing.Aggregated;
@@ -32,7 +33,7 @@ public class UsecaseDocu {
 			boolean interpolated = true;
 			Long start = TimeUtil.ofDateStartHour(2010);
 			Long end = TimeUtil.ofDateEndHour(2015);
-			TimestampSeries ts = tsdb.plot(queryType, plotID, sensorNames, aggregationInterval, dataQuality, interpolated, start, end); // query time series
+			TimestampSeries ts = tsdb.plot(queryType, plotID, sensorNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated, start, end); // query time series
 			System.out.println(ts);
 			for(GeneralStationInfo info:tsdb.getGeneralStations()) { // query meta data
 				System.out.println(info.longName);

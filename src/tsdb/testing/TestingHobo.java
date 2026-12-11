@@ -6,9 +6,6 @@ import java.nio.file.Paths;
 import java.util.Set;
 import java.util.TreeSet;
 
-
-import org.tinylog.Logger;
-
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.loader.burgwald.HoboLoader;

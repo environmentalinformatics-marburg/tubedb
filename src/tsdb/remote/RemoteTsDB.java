@@ -9,10 +9,10 @@ import tsdb.component.LoggerType;
 import tsdb.component.Region;
 import tsdb.component.Sensor;
 import tsdb.component.SourceEntry;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.run.command.LoadMasks.MaskType;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataEntry;
-import tsdb.util.DataQuality;
 import tsdb.util.DataRow;
 import tsdb.util.Measurement;
 import tsdb.util.Pair;
@@ -89,10 +89,10 @@ public interface RemoteTsDB extends Remote {
 	Pair<Boolean,String[]> console_comand_get_output(long commandThreadId) throws RemoteException;
 
 	//query
-	TimestampSeries plots_aggregate(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) throws RemoteException;
-	TimestampSeries plots_casted(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) throws RemoteException;
-	TimestampSeries plot(String queryType, String plotID, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) throws RemoteException;
-	TimestampSeries plotQuartile(String plotID, String[] columnNames, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated, Long start, Long end) throws RemoteException;
+	TimestampSeries plots_aggregate(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) throws RemoteException;
+	TimestampSeries plots_casted(String[] plotIDs, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) throws RemoteException;
+	TimestampSeries plot(String queryType, String plotID, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) throws RemoteException;
+	TimestampSeries plotQuartile(String plotID, String[] columnNames, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated, Long start, Long end) throws RemoteException;
 	TimestampSeries cache(String streamName, String[] columnNames, AggregationInterval aggregationInterval) throws RemoteException;
 	
 	//time series mask

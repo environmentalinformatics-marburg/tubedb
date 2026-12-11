@@ -10,6 +10,7 @@ import tsdb.Plot;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlanGenerators;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Continuous;
 import tsdb.graph.node.ContinuousGen;
 import tsdb.graph.processing.Aggregated;
@@ -45,7 +46,7 @@ public class InterpolationAnalysis2 {
 		int meanPlotCount = 5;
 		AggregationInterval aggregationInterval = AggregationInterval.HOUR;
 
-		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, dataQuality);
+		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, QualitySettings.ofDataQuality(dataQuality));
 		ContinuousGen gapGen = (String stationName, String[] genSchema) -> {
 			Continuous node = continuousGen.get(stationName, schema);
 			if(stationName.equals(targetPlot)) {

@@ -2,24 +2,20 @@ package tsdb.usecase;
 
 import java.io.IOException;
 
-
-import org.tinylog.Logger;
-
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataEntry;
 import tsdb.util.DataQuality;
 import tsdb.util.TimeSeriesArchivReader;
-import tsdb.util.TimeSeriesArchivWriter;
 import tsdb.util.TimeSeriesArchivReader.TimeSeriesArchivVisitor;
+import tsdb.util.TimeSeriesArchivWriter;
 import tsdb.util.iterator.TimestampSeries;
 
 public class TestingTimeSeriesArchiv {
-	@SuppressWarnings("unused")
-	
 
 	private static final String FILENAME = TsDBFactory.OUTPUT_PATH+"/"+"testing.tsa";
 
@@ -36,7 +32,7 @@ public class TestingTimeSeriesArchiv {
 		AggregationInterval aggregationInterval = AggregationInterval.HOUR;
 		DataQuality dataQuality = DataQuality.STEP;
 		boolean interpolated = false;
-		Node node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
+		Node node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 
 		TimestampSeries timestampSeries = node.get(null, null).toTimestampSeries("HEG01");
 

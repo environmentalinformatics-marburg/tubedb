@@ -1,5 +1,7 @@
 package tsdb.graph;
 
+import static tsdb.util.AssumptionCheck.throwNull;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,9 +18,7 @@ import tsdb.component.Sensor;
 import tsdb.dsl.Environment;
 import tsdb.dsl.FormulaBuilder;
 import tsdb.dsl.FormulaCollectUnsafeVarVisitor;
-import tsdb.dsl.FormulaCollectVarVisitor;
 import tsdb.dsl.FormulaCompileVisitor;
-import tsdb.dsl.FormulaJavaVisitor;
 import tsdb.dsl.FormulaResolveUnifyVisitor;
 import tsdb.dsl.PlotEnvironment;
 import tsdb.dsl.formula.Formula;
@@ -61,7 +61,7 @@ public final class QueryPlanGenerators {
 	 * @param dataQuality
 	 * @return
 	 */
-	public static NodeGen getStationGen(TsDB tsdb, DataQuality dataQuality) {
+	public static NodeGen getStationGen(TsDB tsdb, QualitySettings qualitySettings) {
 		return (String stationID, String[] schema)->{
 			//Logger.info("gen "+stationID+"  "+Arrays.toString(schema));
 			Station station = tsdb.getStation(stationID);
@@ -70,7 +70,7 @@ public final class QueryPlanGenerators {
 			}
 			schema = station.stationSchemaSupplement(schema);
 			Node rawSource = StationRawSource.of(tsdb, stationID, schema);									
-			rawSource = rawProcessing(tsdb, rawSource, schema, dataQuality);			
+			rawSource = rawProcessing(tsdb, rawSource, schema, qualitySettings);			
 			if(station.loggerType.typeName.equals("tfi")) {
 				rawSource = PeakSmoothed.of(rawSource);
 			}
@@ -78,22 +78,116 @@ public final class QueryPlanGenerators {
 		};
 	}
 
-	public static Node rawProcessing(TsDB tsdb, Node rawSource, String[] schema, DataQuality dataQuality) {		
+	public static enum MaskOption { 
+		AUTO,
+		OFF,
+		ON;		
+
+		public String getText() {
+			switch(this) {
+			case AUTO:
+				return "auto";
+			case OFF:
+				return "off";
+			case ON:
+				return "on";
+			default:
+				Logger.warn("mask option unknown");
+				return "unknown";
+			}		
+		}
+
+		public static MaskOption parseText(String text) {
+			if(text ==null) {
+				Logger.warn("mask option null");
+				return null;
+			}
+			switch(text) {
+			case "auto":
+				return AUTO;
+			case "off":
+				return OFF;
+			case "on":
+				return ON;
+			default:
+				Logger.warn("mask option unknown");
+				return null;
+			}	
+		}
+	}
+	
+	public static class QualitySettings {
+		public final DataQuality dataQuality; // not null
+		public final MaskOption invalidMask; // not null
+		public final MaskOption suspectMask; // not null
+		
+		public static QualitySettings ofDataQuality(DataQuality dataQuality) {
+			return new QualitySettings(dataQuality, MaskOption.AUTO, MaskOption.AUTO);
+		}
+		
+		public QualitySettings(DataQuality dataQuality, MaskOption invalidMask, MaskOption suspectMask) {
+			throwNull(dataQuality);
+			this.dataQuality = dataQuality;
+			throwNull(invalidMask);
+			this.invalidMask = invalidMask;
+			throwNull(suspectMask);
+			this.suspectMask = suspectMask;
+		}
+		
+		public boolean shouldApplyInvalidMask() {
+			switch (invalidMask) {
+				case ON:
+					return true;
+				case OFF:
+					return false;
+				case AUTO:
+				default:
+					return dataQuality == DataQuality.STEP || dataQuality == DataQuality.EMPIRICAL;
+			}
+		}
+
+		public boolean shouldApplySuspectMask() {
+			switch (suspectMask) {
+				case ON:
+					return true;
+				case OFF:
+					return false;
+				case AUTO:
+				default:
+					return dataQuality == DataQuality.EMPIRICAL;
+			}
+		}
+		
+		public QualitySettings withDataQuality(DataQuality dataQuality) {
+			return new QualitySettings(dataQuality, this.invalidMask, this.suspectMask);
+		}
+		
+		public QualitySettings withInvalidMask(MaskOption invalidMask) {
+			return new QualitySettings(this.dataQuality, invalidMask, this.suspectMask);
+		}
+		
+		public QualitySettings withSuspectMask(MaskOption suspectMask) {
+			return new QualitySettings(this.dataQuality, this.invalidMask, suspectMask);
+		}
+	}
+	
+	public static Node rawProcessing(TsDB tsdb, Node rawSource, String[] schema, QualitySettings qualitySettings) {		
 		rawSource = elementRawCopy(tsdb, rawSource); // First copy raw source then apply mutators. So, mutators are not applied to copied raw source!
 		Mutator rawMutators = QueryPlanGenerators.getRawMutators(tsdb, rawSource.getSourcePlot(), schema);
 		if(rawMutators != null) {
 			rawSource = MutatorNode.of(tsdb, rawSource, rawMutators);
 		}		
-		if(DataQuality.Na != dataQuality) {
-			if(DataQuality.NO != dataQuality) {
-				if(DataQuality.PHYSICAL != dataQuality) {
-					rawSource = Mask.of(tsdb, rawSource);
-				}
-				if(DataQuality.EMPIRICAL==dataQuality) {
-					rawSource = SuspectMask.of(tsdb, rawSource);
-				}
-			}
-			rawSource = RangeStepFiltered.of(tsdb, rawSource, dataQuality);
+		
+		if(qualitySettings.shouldApplyInvalidMask()) {
+			rawSource = Mask.of(tsdb, rawSource);
+		}
+		
+		if(qualitySettings.shouldApplySuspectMask()) {
+			rawSource = SuspectMask.of(tsdb, rawSource);
+		}
+
+		if(DataQuality.Na != qualitySettings.dataQuality) {
+			rawSource = RangeStepFiltered.of(tsdb, rawSource, qualitySettings.dataQuality);
 		}
 		if(Util.containsString(schema, SunshineIterator.SUNSHINE_SENSOR_NAME)) {
 			rawSource = Sunshine.of(tsdb, rawSource);
@@ -166,9 +260,9 @@ public final class QueryPlanGenerators {
 	 * @param dataQuality
 	 * @return
 	 */
-	public static ContinuousGen getContinuousGen(TsDB tsdb, DataQuality dataQuality) {
+	public static ContinuousGen getContinuousGen(TsDB tsdb, QualitySettings qualitySettings) {
 		return (String plotID, String[] schema)->{
-			NodeGen stationGen = getStationGen(tsdb, dataQuality);		
+			NodeGen stationGen = getStationGen(tsdb, qualitySettings);		
 			Base base = null;
 			try {
 				String[] realSchema = Util.getSensorNamesWithoutRefs(schema);
@@ -182,11 +276,11 @@ public final class QueryPlanGenerators {
 				return null;
 			}
 			Continuous continuous = Continuous.of(base);
-			if(dataQuality.isStep()) {
+			if(qualitySettings.dataQuality.isStep()) {
 				//Logger.info("NocCheck");
 				continuous = NocCheck.of(tsdb, continuous);
 			}
-			if(DataQuality.EMPIRICAL==dataQuality) {
+			if(DataQuality.EMPIRICAL == qualitySettings.dataQuality) {
 				continuous = EmpiricalFiltered_NEW.of(tsdb, continuous, plotID);
 			}
 			String[] refRenameSchema = Util.getSensorNamesRefs(schema);
@@ -237,13 +331,13 @@ public final class QueryPlanGenerators {
 			//Logger.info(sensorMap);
 			Environment env = plot == null ? new Environment(sensorMap) : new PlotEnvironment(plot, sensorMap);
 			Formula formula = formula_org.accept(new FormulaResolveUnifyVisitor(env));
-			try {
+			/*try {
 				FormulaJavaVisitor v = new FormulaJavaVisitor(env);
-				//Logger.info("formula: "+formula.accept(v));
+				Logger.info("formula: "+formula.accept(v));
 			} catch(Exception e) {
 				Logger.warn(e);
-			}
-			int[] varIndices = formula.accept(new FormulaCollectVarVisitor()).getDataVarIndices(env);
+			}*/
+			//int[] varIndices = formula.accept(new FormulaCollectVarVisitor()).getDataVarIndices(env);
 			int[] unsafeVarIndices = formula.accept(new FormulaCollectUnsafeVarVisitor()).getDataVarIndices(env);
 			//Logger.info("----");
 			//Logger.info(Arrays.toString(varIndices)+"    "+Arrays.toString(unsafeVarIndices));

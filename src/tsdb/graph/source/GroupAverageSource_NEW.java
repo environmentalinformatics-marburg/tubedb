@@ -4,9 +4,6 @@ import static tsdb.util.AssumptionCheck.throwNull;
 import static tsdb.util.AssumptionCheck.throwNullArray;
 import static tsdb.util.AssumptionCheck.throwNullText;
 
-
-import org.tinylog.Logger;
-
 import tsdb.GeneralStation;
 import tsdb.Station;
 import tsdb.TsDB;
@@ -26,8 +23,6 @@ import tsdb.util.iterator.TsIterator;
  *
  */
 public class GroupAverageSource_NEW extends Continuous.Abstract {
-	@SuppressWarnings("unused")
-	
 
 	private final String group;
 	private final String[] targetSchema;

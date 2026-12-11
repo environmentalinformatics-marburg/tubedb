@@ -8,6 +8,7 @@ import org.tinylog.Logger;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -27,7 +28,7 @@ public class PlotAggregates {
 			boolean interpolated = true;
 			
 			Timer.start("aggregated");
-			Node aggregated = QueryPlan.plots_aggregate(tsdb, plotIDs, schema, aggregationInterval, dataQuality, interpolated);
+			Node aggregated = QueryPlan.plots_aggregate(tsdb, plotIDs, schema, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 			aggregated.writeConsole();
 			Logger.info(Timer.stop("aggregated"));
 		}

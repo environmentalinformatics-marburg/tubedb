@@ -2,9 +2,6 @@ package tsdb.streamdb;
 
 import java.util.Iterator;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.DataEntry;
 import tsdb.util.TsEntry;
 import tsdb.util.TsSchema;
@@ -16,8 +13,6 @@ import tsdb.util.iterator.TsIterator;
  *
  */
 public class StreamTsIterator extends TsIterator {
-	@SuppressWarnings("unused")
-	
 	
 	private final Iterator<DataEntry> input_iterator;
 	

@@ -1,8 +1,6 @@
 package tsdb.testing;
 
 
-import org.tinylog.Logger;
-
 import tsdb.Station;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;

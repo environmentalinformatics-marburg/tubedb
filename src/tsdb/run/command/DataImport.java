@@ -6,14 +6,12 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 
-
-import org.tinylog.Logger;
 import org.ini4j.Config;
 import org.ini4j.InvalidFileFormatException;
 import org.ini4j.Profile.Section;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import org.ini4j.Wini;
+import org.json.JSONObject;
+import org.tinylog.Logger;
 
 import tsdb.TsDB;
 import tsdb.TsDBFactory;

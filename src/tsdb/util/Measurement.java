@@ -3,6 +3,7 @@ package tsdb.util;
 import java.io.Serializable;
 import java.util.Arrays;
 
+@SuppressWarnings("serial")
 public class Measurement implements Serializable {
 	
 	public final String name;

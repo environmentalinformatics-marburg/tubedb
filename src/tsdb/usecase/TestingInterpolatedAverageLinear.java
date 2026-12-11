@@ -1,19 +1,16 @@
 package tsdb.usecase;
 
 
-import org.tinylog.Logger;
-
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
 import tsdb.util.iterator.TsIterator;
 
 public class TestingInterpolatedAverageLinear {
-	@SuppressWarnings("unused")
-	
 
 	public static void main(String[] args) {
 		TsDB tsdb = TsDBFactory.createDefault();
@@ -23,7 +20,7 @@ public class TestingInterpolatedAverageLinear {
 		AggregationInterval aggregationInterval = AggregationInterval.HOUR;
 		DataQuality dataQuality = DataQuality.PHYSICAL;
 		boolean interpolated = true;;
-		Node node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
+		Node node = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 
 
 		TsIterator it = node.get(null, null);

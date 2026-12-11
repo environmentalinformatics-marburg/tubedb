@@ -55,6 +55,8 @@ $(document).ready(function(){
 		json_settings.desc_settings = document.getElementById("desc_settings").checked;
 		json_settings.allinone = document.getElementById("allinone").checked;
 		json_settings.quality = document.getElementById("choose_quality").value;
+		json_settings.invalid_mask = document.getElementById("mask_invalid").value;
+		json_settings.suspect_mask = document.getElementById("mask_suspect").value;		
 		json_settings.col_plotid = document.getElementById("col_plotid").checked;
 		json_settings.col_timestamp = document.getElementById("col_timestamp").checked;
 		json_settings.col_datetime = document.getElementById("col_datetime").checked;
@@ -67,7 +69,7 @@ $(document).ready(function(){
 		json_settings.write_header = document.getElementById("write_header").checked;
 		json_settings.casted = document.getElementById("allinoneColumns").checked;
 
-		$.postJSON(url_export_apply_settings,json_settings)
+		$.postJSON(url_export_apply_settings, json_settings)
 		 .done(function() {
 			window.location = url_result_page;
 			decTask();
@@ -86,6 +88,8 @@ $(document).ready(function(){
 		document.getElementById("desc_settings").checked = json_settings.desc_settings;
 		document.getElementById("allinone").checked = json_settings.allinone;
 		document.getElementById("choose_quality").value = json_settings.quality;
+		document.getElementById("mask_invalid").value = json_settings.invalid_mask;
+		document.getElementById("mask_suspect").value = json_settings.suspect_mask;		
 		document.getElementById("col_plotid").checked = json_settings.col_plotid;
 		document.getElementById("col_timestamp").checked = json_settings.col_timestamp;
 		document.getElementById("col_datetime").checked = json_settings.col_datetime;

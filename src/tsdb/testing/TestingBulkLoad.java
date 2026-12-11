@@ -3,8 +3,6 @@ package tsdb.testing;
 import java.io.File;
 import java.util.ArrayList;
 
-
-import org.tinylog.Logger;
 import org.mapdb.BTreeMap;
 import org.mapdb.DB;
 import org.mapdb.DBMaker;

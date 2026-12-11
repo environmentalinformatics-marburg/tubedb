@@ -25,14 +25,9 @@ import tsdb.web.util.Web;
  */
 public class IotAPIHandler extends AbstractHandler {
 
-	
-
-	private final RemoteTsDB tsdb;
-
 	private HashMap<String,Handler> handlerMap;
 
 	public IotAPIHandler(RemoteTsDB tsdb) {
-		this.tsdb=tsdb;
 		handlerMap = new HashMap<String,Handler>();
 		addMethodHandler(new Handler_iot_sensor(tsdb));
 		addMethodHandler(new Handler_iot_clear(tsdb));

@@ -8,6 +8,7 @@ import org.tinylog.Logger;
 import tsdb.Plot;
 import tsdb.Station;
 import tsdb.TsDB;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Base;
 import tsdb.graph.node.Continuous;
 import tsdb.graph.node.ContinuousGen;
@@ -36,7 +37,7 @@ public final class QueryPlan {
 		
 	private QueryPlan(){}
 
-	public static Node plots_aggregate(TsDB tsdb, String[] plotIDs, String[] schema, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated) {
+	public static Node plots_aggregate(TsDB tsdb, String[] plotIDs, String[] schema, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated) {
 		if(aggregationInterval == AggregationInterval.RAW) {
 			throw new RuntimeException("raw data not supported for plots_aggregate");
 		} else {
@@ -44,7 +45,7 @@ public final class QueryPlan {
 			for(String plotID : plotIDs) {
 				String[] plotSchema = tsdb.getValidSchemaWithVirtualSensors(plotID, schema);
 				if(!Util.empty(schema)) {
-					Node node = QueryPlan.plot(tsdb, plotID, plotSchema, AggregationInterval.HOUR, dataQuality, interpolated);
+					Node node = QueryPlan.plot(tsdb, plotID, plotSchema, AggregationInterval.HOUR, qualitySettings, interpolated);
 					if(node != null) {
 						sources.add((Continuous) node);
 					}
@@ -62,14 +63,14 @@ public final class QueryPlan {
 		}
 	}
 	
-	public static Node plots_casted(TsDB tsdb, String[] plotIDs, String[] schema, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated) {
+	public static Node plots_casted(TsDB tsdb, String[] plotIDs, String[] schema, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated) {
 		if(aggregationInterval == AggregationInterval.RAW) {
 			List<Node> sources = new ArrayList<Node>();
 			for(String plotID : plotIDs) {
 				String[] plotSchema = tsdb.getValidSchemaWithVirtualSensors(plotID, schema);				
 				if(!Util.empty(plotSchema)) {
 					plotSchema = tsdb.supplementSchema(plotID, plotSchema);
-					Node node = QueryPlan.plot(tsdb, plotID, plotSchema, aggregationInterval, dataQuality, interpolated);
+					Node node = QueryPlan.plot(tsdb, plotID, plotSchema, aggregationInterval, qualitySettings, interpolated);
 					if(node != null) {
 						sources.add(node);
 					}
@@ -83,7 +84,7 @@ public final class QueryPlan {
 				String[] plotSchema = tsdb.getValidSchemaWithVirtualSensors(plotID, schema);				
 				if(!Util.empty(plotSchema)) {
 					plotSchema = tsdb.supplementSchema(plotID, plotSchema);
-					Node node = QueryPlan.plot(tsdb, plotID, plotSchema, aggregationInterval, dataQuality, interpolated);
+					Node node = QueryPlan.plot(tsdb, plotID, plotSchema, aggregationInterval, qualitySettings, interpolated);
 					if(node != null) {
 						sources.add((Continuous) node);
 					}
@@ -104,13 +105,13 @@ public final class QueryPlan {
 	 * @param interpolated
 	 * @return
 	 */
-	public static Node plot(TsDB tsdb, String plotID, String[] schema, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated) {
+	public static Node plot(TsDB tsdb, String plotID, String[] schema, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated) {
 		//Logger.info("schema " + Arrays.toString(schema));
 		if(plotID.indexOf(':') < 0) { //plotID
 			if(aggregationInterval != AggregationInterval.RAW) { //plotID aggregated
-				return plotWithoutSubStation(tsdb, plotID, schema, aggregationInterval, dataQuality, interpolated);
+				return plotWithoutSubStation(tsdb, plotID, schema, aggregationInterval, qualitySettings, interpolated);
 			} else { //plotID raw
-				if(dataQuality==DataQuality.EMPIRICAL) {
+				if(qualitySettings.dataQuality == DataQuality.EMPIRICAL) {
 					Logger.warn("raw query empirical quality check not supported");
 				}
 				if(interpolated) {
@@ -121,13 +122,13 @@ public final class QueryPlan {
 					schema = station.stationSchemaSupplement(schema);
 				}
 				Node rawSource = RawSource.of(tsdb, plotID, schema);
-				rawSource = QueryPlanGenerators.rawProcessing(tsdb, rawSource, schema, dataQuality);
+				rawSource = QueryPlanGenerators.rawProcessing(tsdb, rawSource, schema, qualitySettings);
 				return rawSource;
 			}			
 		} else { // plotID:stationID 
 			if(aggregationInterval != AggregationInterval.RAW) { // plotID:stationID aggregated
-				if(dataQuality==DataQuality.EMPIRICAL) {
-					dataQuality = DataQuality.STEP;
+				if(qualitySettings.dataQuality == DataQuality.EMPIRICAL) {
+					qualitySettings = qualitySettings.withDataQuality(DataQuality.STEP);
 					Logger.warn("query of plotID:stationID: DataQuality.EMPIRICAL not supported");
 				}
 				if(interpolated) {
@@ -135,13 +136,13 @@ public final class QueryPlan {
 					Logger.warn("query of plotID:stationID: interpolation not supported");
 				}
 				String[] parts = plotID.split(":");
-				if(parts.length!=2) {
+				if(parts.length != 2) {
 					Logger.error("not valid name: "+plotID);
 					return null;
 				}
-				return plotWithSubStation(tsdb, parts[0], parts[1], schema, aggregationInterval, dataQuality);
+				return plotWithSubStation(tsdb, parts[0], parts[1], schema, aggregationInterval, qualitySettings);
 			} else { // plotID:stationID raw
-				if(dataQuality == DataQuality.EMPIRICAL) {
+				if(qualitySettings.dataQuality == DataQuality.EMPIRICAL) {
 					Logger.warn("raw query empirical quality check not supported");
 				}
 				if(interpolated) {
@@ -153,7 +154,7 @@ public final class QueryPlan {
 					return null;
 				}
 				Node rawSource =  VirtualPlotStationRawSource.of(tsdb, parts[0], parts[1], schema);
-				rawSource = QueryPlanGenerators.rawProcessing(tsdb, rawSource, schema, dataQuality);
+				rawSource = QueryPlanGenerators.rawProcessing(tsdb, rawSource, schema, qualitySettings);
 				return rawSource;
 			}	
 		}
@@ -169,8 +170,8 @@ public final class QueryPlan {
 	 * @param interpolated
 	 * @return
 	 */
-	private static Node plotWithoutSubStation(TsDB tsdb, String plotID, String[] schema, AggregationInterval aggregationInterval, DataQuality dataQuality, boolean interpolated) {
-		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, dataQuality);
+	private static Node plotWithoutSubStation(TsDB tsdb, String plotID, String[] schema, AggregationInterval aggregationInterval, QualitySettings qualitySettings, boolean interpolated) {
+		ContinuousGen continuousGen = QueryPlanGenerators.getContinuousGen(tsdb, qualitySettings);
 		Continuous continuous;
 		if(interpolated) {
 			continuous = InterpolatedAverageLinear.of(tsdb, plotID, schema, continuousGen, AggregationInterval.HOUR);
@@ -201,8 +202,8 @@ public final class QueryPlan {
 	 * @param dataQuality
 	 * @return
 	 */
-	private static Node plotWithSubStation(TsDB tsdb, String plotID, String stationID, String[] schema, AggregationInterval aggregationInterval, DataQuality dataQuality) {
-		NodeGen stationGen = QueryPlanGenerators.getStationGen(tsdb, dataQuality);
+	private static Node plotWithSubStation(TsDB tsdb, String plotID, String stationID, String[] schema, AggregationInterval aggregationInterval, QualitySettings qualitySettings) {
+		NodeGen stationGen = QueryPlanGenerators.getStationGen(tsdb, qualitySettings);
 		Base base = VirtualPlotStationBase.of(tsdb, plotID, stationID, schema, stationGen);
 		if(base==null) {
 			return null;

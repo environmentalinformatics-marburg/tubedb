@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import org.tinylog.Logger;
 
 import tsdb.component.Region;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
 import tsdb.util.Pair;
@@ -103,7 +104,7 @@ public class ExportModel{
 	public boolean desc_settings;
 	public boolean allinone;
 	public AggregationInterval aggregationInterval;
-	public DataQuality quality;
+	public QualitySettings qualitySettings;
 	public Region region;
 	public boolean col_plotid;
 	public boolean col_timestamp;
@@ -138,7 +139,7 @@ public class ExportModel{
 		this.desc_settings = true;
 		this.allinone = true;
 		this.aggregationInterval = AggregationInterval.DAY;
-		this.quality = DataQuality.STEP;
+		this.qualitySettings = QualitySettings.ofDataQuality(DataQuality.STEP);
 		this.region = null;
 		this.col_plotid = true;
 		this.col_timestamp = false;

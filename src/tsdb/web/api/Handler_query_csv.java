@@ -3,21 +3,19 @@ package tsdb.web.api;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 
+import org.eclipse.jetty.server.Request;
+import org.tinylog.Logger;
+
 import jakarta.servlet.ServletException;
-import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-
-import org.tinylog.Logger;
-import org.eclipse.jetty.server.Request;
-
+import tsdb.graph.QueryPlanGenerators.MaskOption;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.iterator.ProjectionFillIterator;
 import tsdb.remote.RemoteTsDB;
 import tsdb.util.AggregationInterval;
@@ -179,14 +177,39 @@ public class Handler_query_csv extends MethodHandler {
 			}
 		}
 
+		QualitySettings qualitySettings = QualitySettings.ofDataQuality(DataQuality.STEP);
+		
 		String quality = request.getParameter("quality");
-		DataQuality dataQuality = DataQuality.STEP;
-		if(quality!=null) {
+		if(quality != null) {
 			try {
-				dataQuality = DataQuality.parse(quality);
-				if(dataQuality==null) {
-					dataQuality = DataQuality.STEP;
-				}
+				DataQuality dataQuality = DataQuality.parse(quality);
+				if(dataQuality != null) {
+					qualitySettings = qualitySettings.withDataQuality(dataQuality);
+				}				
+			} catch (Exception e) {
+				Logger.warn(e);
+			}
+		}
+		
+		String invalidMaskText = request.getParameter("invalid_mask");
+		if(invalidMaskText != null) {
+			try {
+				MaskOption invalidMask = MaskOption.parseText(invalidMaskText);
+				if(invalidMask != null) {
+					qualitySettings = qualitySettings.withInvalidMask(invalidMask);
+				}				
+			} catch (Exception e) {
+				Logger.warn(e);
+			}
+		}
+		
+		String suspectMaskText = request.getParameter("suspect_mask");
+		if(suspectMaskText != null) {
+			try {
+				MaskOption suspectMask = MaskOption.parseText(suspectMaskText);
+				if(suspectMask != null) {
+					qualitySettings = qualitySettings.withSuspectMask(suspectMask);
+				}				
 			} catch (Exception e) {
 				Logger.warn(e);
 			}
@@ -344,14 +367,14 @@ public class Handler_query_csv extends MethodHandler {
 			try(OutputStreamWriter outputStreamWriter = new OutputStreamWriter(response.getOutputStream(), StandardCharsets.UTF_8)) {
 				try(BufferedWriter bufferedWriter = new BufferedWriter(outputStreamWriter)) {
 					if(spatial_aggregated) {
-						TimestampSeries ts = tsdb.plots_aggregate(plots, processingSensorNames, agg, dataQuality, isInterpolated, startTime, endTime);
+						TimestampSeries ts = tsdb.plots_aggregate(plots, processingSensorNames, agg, qualitySettings, isInterpolated, startTime, endTime);
 						if(ts != null) {
 							TsIterator it = ts.tsIterator();
 							CSV.write(it, true, bufferedWriter, ',', nanText, csvTimeType, false, quality_counter, agg, null);
 						}
 					} else {
 						if(casted) {
-							TimestampSeries ts = tsdb.plots_casted(plots, processingSensorNames, agg, dataQuality, isInterpolated, startTime, endTime);
+							TimestampSeries ts = tsdb.plots_casted(plots, processingSensorNames, agg, qualitySettings, isInterpolated, startTime, endTime);
 							if(ts != null) {
 								TsIterator it = ts.tsIterator();
 								CSV.write(it, true, bufferedWriter, ',', nanText, csvTimeType, false, quality_counter, agg, null);
@@ -363,7 +386,7 @@ public class Handler_query_csv extends MethodHandler {
 								String[] validSchema =  tsdb.getValidSchemaWithVirtualSensors(plot, sensorNames);
 								try {
 									Logger.info("load of "+Arrays.toString(validSchema));
-									TimestampSeries ts = tsdb.plot(null, plot, validSchema, agg, dataQuality, isInterpolated, startTime, endTime);
+									TimestampSeries ts = tsdb.plot(null, plot, validSchema, agg, qualitySettings, isInterpolated, startTime, endTime);
 									if(ts != null) {					
 										ProjectionFillIterator it = new ProjectionFillIterator(ts.tsIterator(), processingSensorNames);
 										String plot_text = col_plot ? plot : null;

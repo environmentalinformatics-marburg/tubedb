@@ -3,6 +3,7 @@ package tsdb.usecase;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.BaseAggregationTimeUtil;
@@ -130,7 +131,7 @@ public class TestingSunshineDuration {
 		AggregationInterval aggregationInterval = AggregationInterval.DAY;
 		DataQuality dataQuality = DataQuality.NO;
 		boolean interpolated = false;
-		Node ts = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
+		Node ts = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 		//TsIterator it = new SunshineDurationIterator(ts.get(null, null));
 		TsIterator it = ts.get(null, null);
 

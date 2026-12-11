@@ -8,7 +8,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
@@ -16,23 +15,15 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-
 import org.tinylog.Logger;
 
 import tsdb.Station;
 import tsdb.TsDB;
 import tsdb.component.SourceEntry;
-import tsdb.component.labeledproperty.LabeledProperty;
-import tsdb.component.labeledproperty.PropertyCNR4;
-import tsdb.component.labeledproperty.PropertyClear;
-import tsdb.component.labeledproperty.PropertyComputation;
-import tsdb.component.labeledproperty.PropertyOverwrite;
-import tsdb.component.labeledproperty.PropertyReassign;
 import tsdb.util.AssumptionCheck;
 import tsdb.util.DataRow;
 import tsdb.util.Interval;
 import tsdb.util.Pair;
-import tsdb.util.TimeUtil;
 
 
 /**

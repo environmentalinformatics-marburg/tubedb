@@ -168,7 +168,13 @@ $.getJSON(url_export_settings).done(function( data ) {
 			if(json_settings.interpolate) {
 				settings_array.push("interpolate missing values");
 			}
-		}		
+		}
+		if(json_settings.invalid_mask !== "auto") {
+			settings_array.push("invalid mask: "+json_settings.invalid_mask);
+		}
+		if(json_settings.suspect_mask !== "auto") {
+			settings_array.push("suspect mask: "+json_settings.suspect_mask);
+		}				
 		if(json_settings.desc_sensor) {
 			settings_array.push("include sensor description");
 		}

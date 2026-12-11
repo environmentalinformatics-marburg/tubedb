@@ -2,9 +2,6 @@ package tsdb.iterator;
 
 import static tsdb.util.AssumptionCheck.throwEmpty;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.TsEntry;
 import tsdb.util.TsSchema;
 import tsdb.util.TsSchema.Aggregation;
@@ -13,9 +10,7 @@ import tsdb.util.iterator.TsIterator;
 import tsdb.util.processingchain.ProcessingChain;
 
 public class DataCastIterator extends MoveIterator {
-	@SuppressWarnings("unused")
 	
-
 	private TsIterator[] input_iterators;
 	private int[][] inputIndices;
 

@@ -8,7 +8,7 @@ Description: rTubeDB package provides functionality to query and process time se
 License: GPL 3
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.2
 Imports:
   httr,
   ISOweek
+Config/roxygen2/version: 8.1.1

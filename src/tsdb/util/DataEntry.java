@@ -15,6 +15,7 @@ import org.mapdb.Serializer;
  * @author woellauer
  *
  */
+@SuppressWarnings("serial")
 public final class DataEntry implements Comparable<DataEntry>, Serializable {
 	
 	public static DataEntry NA = new DataEntry(0, Float.NaN);

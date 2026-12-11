@@ -4,6 +4,7 @@ package tsdb.usecase;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -25,7 +26,7 @@ public class TestingInterpolation {
 		AggregationInterval aggregationInterval = AggregationInterval.HOUR;
 		DataQuality dataQuality = DataQuality.EMPIRICAL;
 		boolean interpolated = true;
-		Node ts = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, dataQuality, interpolated);
+		Node ts = QueryPlan.plot(tsdb, plotID, columnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 		TsIterator it = ts.get(null, null);
 		
 		while(it.hasNext()) {

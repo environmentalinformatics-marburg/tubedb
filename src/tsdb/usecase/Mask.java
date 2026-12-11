@@ -3,6 +3,7 @@ package tsdb.usecase;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -34,7 +35,7 @@ public class Mask {
 		TimeSeriesMask mask = tsdb.streamStorage.getTimeSeriesMask(plotid, sensorName);
 		System.out.println(mask);
 		
-		Node node = QueryPlan.plot(tsdb, plotid, new String[]{sensorName}, AggregationInterval.DAY, DataQuality.EMPIRICAL, false);
+		Node node = QueryPlan.plot(tsdb, plotid, new String[]{sensorName}, AggregationInterval.DAY, QualitySettings.ofDataQuality(DataQuality.EMPIRICAL), false);
 		node.writeConsole(null, null);
 	}
 

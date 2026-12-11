@@ -4,9 +4,6 @@ import static tsdb.util.AssumptionCheck.throwEmpty;
 
 import java.util.Arrays;
 
-
-import org.tinylog.Logger;
-
 import tsdb.util.TsEntry;
 import tsdb.util.TsSchema;
 import tsdb.util.TsSchema.Aggregation;
@@ -14,8 +11,6 @@ import tsdb.util.iterator.TsIterator;
 import tsdb.util.processingchain.ProcessingChain;
 
 public class DataCastRawIterator extends TsIterator {
-	@SuppressWarnings("unused")
-	
 	
 	private final float[] NAN_DATA;
 	private TsEntry curr;

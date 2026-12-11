@@ -97,8 +97,7 @@ public class SupplementHandler extends AbstractHandler {
 			divTop.addTag("h2",page);
 		}
 
-		try {
-			DirectoryStream<Path> ds = Files.newDirectoryStream(rootDirectory);
+		try (DirectoryStream<Path> ds = Files.newDirectoryStream(rootDirectory)) {
 			ArrayList<Path> directorylist = new ArrayList<Path>();
 			ArrayList<Path> fileList = new ArrayList<Path>();
 

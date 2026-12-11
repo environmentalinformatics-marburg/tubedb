@@ -21,6 +21,8 @@ import org.eclipse.jetty.server.Request;
 import tsdb.component.Region;
 import tsdb.component.Sensor;
 import tsdb.component.SensorCategory;
+import tsdb.graph.QueryPlanGenerators.MaskOption;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.remote.RemoteTsDB;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -178,18 +180,39 @@ public class Handler_query_image extends MethodHandler {
 			}
 		}
 
-
-
-
-
+		QualitySettings qualitySettings = QualitySettings.ofDataQuality(DataQuality.STEP);
+		
 		String quality = request.getParameter("quality");
-		DataQuality dataQuality = DataQuality.STEP;
-		if(quality!=null) {
+		if(quality != null) {
 			try {
-				dataQuality = DataQuality.parse(quality);
-				if(dataQuality==null) {
-					dataQuality = DataQuality.STEP;
-				}
+				DataQuality dataQuality = DataQuality.parse(quality);
+				if(dataQuality != null) {
+					qualitySettings = qualitySettings.withDataQuality(dataQuality);
+				}				
+			} catch (Exception e) {
+				Logger.warn(e);
+			}
+		}
+		
+		String invalidMaskText = request.getParameter("invalid_mask");
+		if(invalidMaskText != null) {
+			try {
+				MaskOption invalidMask = MaskOption.parseText(invalidMaskText);
+				if(invalidMask != null) {
+					qualitySettings = qualitySettings.withInvalidMask(invalidMask);
+				}				
+			} catch (Exception e) {
+				Logger.warn(e);
+			}
+		}
+		
+		String suspectMaskText = request.getParameter("suspect_mask");
+		if(suspectMaskText != null) {
+			try {
+				MaskOption suspectMask = MaskOption.parseText(suspectMaskText);
+				if(suspectMask != null) {
+					qualitySettings = qualitySettings.withSuspectMask(suspectMask);
+				}				
 			} catch (Exception e) {
 				Logger.warn(e);
 			}
@@ -353,9 +376,9 @@ public class Handler_query_image extends MethodHandler {
 			TimestampSeries ts;
 
 			if(boxplot) {
-				ts = tsdb.plotQuartile(plot, sensorNames, agg, dataQuality, isInterpolated, startTime, endTime);
+				ts = tsdb.plotQuartile(plot, sensorNames, agg, qualitySettings, isInterpolated, startTime, endTime);
 			} else {
-				ts = tsdb.plot(null, plot, sensorNames, agg, dataQuality, isInterpolated, startTime, endTime);
+				ts = tsdb.plot(null, plot, sensorNames, agg, qualitySettings, isInterpolated, startTime, endTime);
 			}
 
 			if(ts==null) {
@@ -366,7 +389,7 @@ public class Handler_query_image extends MethodHandler {
 			TimestampSeries compareTs = null;
 			if(USE_COMPARE_TIMESERIES) {
 				try {
-					compareTs = tsdb.plot(null, plot, new String[]{sensorName}, agg, DataQuality.NO, false, startTime, endTime);
+					compareTs = tsdb.plot(null, plot, new String[]{sensorName}, agg, qualitySettings.withDataQuality(DataQuality.NO), false, startTime, endTime);
 				} catch(Exception e) {
 					e.printStackTrace();
 					Logger.warn(e);

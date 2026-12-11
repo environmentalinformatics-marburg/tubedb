@@ -23,6 +23,7 @@
 
 
 /webcontent/.gradle
+/webDownload
 /webFiles/testingyamlfile.yaml
 
 /be_config_old/

@@ -1,8 +1,6 @@
 package tsdb.dsl;
 
 
-import org.tinylog.Logger;
-
 import tsdb.dsl.formula.BooleanFormula;
 import tsdb.dsl.formula.BooleanFormulaAND;
 import tsdb.dsl.formula.BooleanFormulaEqual;

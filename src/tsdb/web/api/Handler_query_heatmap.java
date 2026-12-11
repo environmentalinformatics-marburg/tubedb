@@ -13,6 +13,8 @@ import org.tinylog.Logger;
 import org.eclipse.jetty.server.Request;
 
 import tsdb.component.Region;
+import tsdb.graph.QueryPlanGenerators.MaskOption;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.remote.RemoteTsDB;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -84,14 +86,39 @@ public class Handler_query_heatmap extends MethodHandler {
 			}
 		}
 
+		QualitySettings qualitySettings = QualitySettings.ofDataQuality(DataQuality.STEP);
+		
 		String quality = request.getParameter("quality");
-		DataQuality dataQuality = DataQuality.STEP;
-		if(quality!=null) {
+		if(quality != null) {
 			try {
-				dataQuality = DataQuality.parse(quality);
-				if(dataQuality==null) {
-					dataQuality = DataQuality.STEP;
-				}
+				DataQuality dataQuality = DataQuality.parse(quality);
+				if(dataQuality != null) {
+					qualitySettings = qualitySettings.withDataQuality(dataQuality);
+				}				
+			} catch (Exception e) {
+				Logger.warn(e);
+			}
+		}
+		
+		String invalidMaskText = request.getParameter("invalid_mask");
+		if(invalidMaskText != null) {
+			try {
+				MaskOption invalidMask = MaskOption.parseText(invalidMaskText);
+				if(invalidMask != null) {
+					qualitySettings = qualitySettings.withInvalidMask(invalidMask);
+				}				
+			} catch (Exception e) {
+				Logger.warn(e);
+			}
+		}
+		
+		String suspectMaskText = request.getParameter("suspect_mask");
+		if(suspectMaskText != null) {
+			try {
+				MaskOption suspectMask = MaskOption.parseText(suspectMaskText);
+				if(suspectMask != null) {
+					qualitySettings = qualitySettings.withSuspectMask(suspectMask);
+				}				
 			} catch (Exception e) {
 				Logger.warn(e);
 			}
@@ -255,7 +282,7 @@ public class Handler_query_heatmap extends MethodHandler {
 				return;
 			}
 
-			TimestampSeries ts = tsdb.plot(null, plot, sensorNames, agg, dataQuality, isInterpolated, startTime, endTime);
+			TimestampSeries ts = tsdb.plot(null, plot, sensorNames, agg, qualitySettings, isInterpolated, startTime, endTime);
 			if(ts==null) {
 				Logger.error("TimestampSeries null: "+plot);
 				response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);				

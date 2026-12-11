@@ -9,6 +9,7 @@ import tsdb.GeneralStation;
 import tsdb.TsDB;
 import tsdb.TsDBFactory;
 import tsdb.graph.QueryPlan;
+import tsdb.graph.QueryPlanGenerators.QualitySettings;
 import tsdb.graph.node.Node;
 import tsdb.util.AggregationInterval;
 import tsdb.util.DataQuality;
@@ -75,7 +76,7 @@ public class Statistics {
 							if(tsdb.getValidSchema(plotID, plotColumnNames).length>0) {
 								//Logger.info(plotID+"  "+Arrays.toString(plotColumnNames));
 								try {								
-									Node node = QueryPlan.plot(tsdb, plotID, plotColumnNames, aggregationInterval, dataQuality, interpolated);
+									Node node = QueryPlan.plot(tsdb, plotID, plotColumnNames, aggregationInterval, QualitySettings.ofDataQuality(dataQuality), interpolated);
 									TsIterator it = node.get(TimeUtil.ofDateStartHour(year), TimeUtil.ofDateEndHour(year));
 									if(it!=null) {
 										//Logger.info(it);

@@ -25,13 +25,13 @@ public class CheckForIncompleteFiles {
 	public static void traverseDirectory(Path rootPath) throws IOException {
 		//Logger.info(rootPath);
 
-		DirectoryStream<Path> stream = Files.newDirectoryStream(rootPath);
-
-		for(Path path:stream) {
-			if(path.toFile().isDirectory()) {
-				traverseDirectory(path);
-			} else {
-				traverseFile(path);
+		try (DirectoryStream<Path> stream = Files.newDirectoryStream(rootPath)) {
+			for(Path path:stream) {
+				if(path.toFile().isDirectory()) {
+					traverseDirectory(path);
+				} else {
+					traverseFile(path);
+				}
 			}
 		}
 	}
